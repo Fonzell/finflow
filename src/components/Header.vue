@@ -6,7 +6,7 @@ import { watch } from 'vue'
 const mode = useColorMode({
   attribute: 'data-theme',
   initialValue: 'dark',
-  storageKey: 'finflow-theme',
+  storageKey: 'theme',
 })
 
 const syncMetaThemeColor = () => {
@@ -85,7 +85,6 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid transparent;
   background: transparent;
   color: var(--color-text-secondary);
   transition:
@@ -96,7 +95,7 @@ button {
 button:hover {
   background: var(--color-surface-elevated);
   color: var(--color-text-primary);
-  outline: var(--color-border);
+  outline: 1px solid var(--color-border);
 }
 
 nav {
