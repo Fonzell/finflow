@@ -3,34 +3,27 @@ import { SearchX, ArrowRight } from '@lucide/vue'
 </script>
 
 <template>
-  <div class="wrapper">
-    <section>
-      <div class="icon">
-        <SearchX :size="30" />
-      </div>
+  <section>
+    <div class="icon">
+      <SearchX :size="30" />
+    </div>
 
-      <h1>Страница не найдена</h1>
-      <p>Вероятно, в адресе допущена опечатка.</p>
+    <h1>Страница не найдена</h1>
+    <p>Вероятно, в адресе допущена опечатка.</p>
 
-      <RouterLink to="/">
-        <span>Перейти к обзору</span>
-        <ArrowRight :size="16" />
-      </RouterLink>
-    </section>
-  </div>
+    <RouterLink to="/">
+      <span>Перейти к обзору</span>
+      <ArrowRight :size="16" />
+    </RouterLink>
+  </section>
 </template>
 
 <style scoped>
-.wrapper {
-  flex-grow: 1;
-  display: grid;
-  place-items: center;
-}
-
 section {
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin: auto;
 }
 
 .icon {
@@ -59,12 +52,15 @@ a {
   background-color: var(--color-primary);
   color: #ffffff;
   text-decoration: none;
-  font-size: 1;
   font-weight: 500;
-  transition: opacity 0.15s;
+  transition: background-color 0.15s;
 }
 
 a:hover {
-  opacity: 0.9;
+  background-color: var(--color-btn-primary-hover);
+}
+
+a:active {
+  background-color: var(--color-btn-primary-active);
 }
 </style>
