@@ -7,35 +7,49 @@
 }
 
 :root {
+  --layout-max-width: 1280px;
+
   --color-primary: #744253;
   --color-accent: #e06349;
   --color-success: #4caf50;
 
+  --color-primary-subtle: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+
+  --color-btn-primary-hover: #623646;
+  --color-btn-primary-active: #4e2a39;
+  --color-btn-accent-hover: #d34f35;
+  --color-btn-accent-active: #b83d25;
+  --color-btn-secondary-hover: #f5f5f5;
+  --color-btn-secondary-active: #e8e8e8;
+
   --color-background: #eeeeee;
+  --color-background-glow: #e9d6dc;
+
   --color-surface: #ffffff;
+  --color-surface-elevated: var(--color-background);
 
   --color-text-primary: #000000;
-  --color-text-secondary: #744253;
+  --color-text-secondary: #464646;
 
-  --color-border: #e8d3bd;
+  --color-border: #e8e8e8;
 }
 
 [data-theme='dark'] {
-  --color-primary: #96627c;
-  --color-accent: #e8755c;
-  --color-success: #66bb6a;
+  --color-btn-secondary-hover: var(--color-surface-elevated);
+  --color-btn-secondary-active: #242424;
 
   --color-background: #060d08;
+  --color-background-glow: #272022;
+
   --color-surface: #0e120e;
-  /* --color-surface: #141714; */
+  --color-surface-elevated: #1c1c1c;
 
   --color-text-primary: #ffffff;
-  --color-text-secondary: #808080;
+  --color-text-secondary: #bbbbbb;
 
   --color-border: #212521;
 }
 
-/* Reset */
 *,
 *::before,
 *::after {
@@ -44,15 +58,26 @@
 
 * {
   margin: 0;
+  padding: 0;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
 }
 
 body {
-  min-height: 100vh;
-  /* background: var(--color-background); */
-  background: radial-gradient(70.02% 70.02% at 50% 87.31%, #e1d2cf 0%, #eeeeee 100%);
+  background-color: var(--color-background);
+  background-image: linear-gradient(
+    to top,
+    var(--color-background-glow) -20%,
+    var(--color-background) 100%
+  );
   color: var(--color-text-primary);
   font-family: 'Geist', system-ui, 'Segoe UI', sans-serif;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -64,10 +89,30 @@ select {
 
 button {
   cursor: pointer;
+  border: none;
 }
 
 img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+h1 {
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02rem;
+}
+
+h2 {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
