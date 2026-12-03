@@ -1,0 +1,192 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ArrowLeft, ArrowRight, Sparkles } from '@lucide/vue'
+import GoalStep from '@/components/plan/GoalStep.vue'
+import ContributionsStep from '@/components/plan/ContributionsStep.vue'
+import YieldStep from '@/components/plan/YieldStep.vue'
+
+const router = useRouter()
+const currentStep = ref(1)
+
+const steps = [
+  { title: 'Цель накопления', component: GoalStep },
+  { title: 'Взносы', component: ContributionsStep },
+  { title: 'Доходность', component: YieldStep },
+]
+
+function nextStep() {
+  if (currentStep.value === 3) return router.push('/')
+
+  currentStep.value++
+}
+
+function prevStep() {
+  currentStep.value--
+}
+</script>
+
+<template>
+  <section>
+    <header>
+      <div class="progress">
+        <span class="step-label">Шаг {{ currentStep }} из 3</span>
+        <div class="steps" aria-hidden="true">
+          <span
+            v-for="step in 3"
+            :key="step"
+            class="bar"
+            :class="{ active: step <= currentStep }"
+          />
+        </div>
+      </div>
+
+      <h1>{{ steps[currentStep - 1]?.title }}</h1>
+    </header>
+
+    <component :is="steps[currentStep - 1]?.component" />
+
+    <div class="forecast">
+      <Sparkles :size="16" class="forecast-icon" />
+      <span>Ориентировочный срок:</span>
+      <strong>—</strong>
+    </div>
+
+    <footer>
+      <button v-if="currentStep > 1" type="button" class="prev" @click="prevStep">
+        <ArrowLeft :size="16" />
+        <span>Назад</span>
+      </button>
+
+      <button type="button" class="next" @click="nextStep">
+        <span>{{ currentStep === 3 ? 'Перейти к обзору' : 'Далее' }}</span>
+        <ArrowRight :size="16" />
+      </button>
+    </footer>
+  </section>
+</template>
+
+<style scoped>
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 28px;
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+}
+
+.bar {
+  width: 24px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--color-border);
+  transition: background-color 150ms;
+}
+
+.bar.active {
+  background-color: var(--color-accent);
+}
+
+.forecast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--color-surface-elevated);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.forecast-icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.forecast strong {
+  margin-left: auto;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.prev {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  outline: 1px solid var(--color-border);
+}
+
+.prev:hover {
+  background-color: var(--color-btn-secondary-hover);
+}
+
+.prev:active {
+  background-color: var(--color-btn-secondary-active);
+}
+
+.next {
+  margin-left: auto;
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.next:hover {
+  background-color: var(--color-btn-accent-hover);
+}
+
+.next:active {
+  background-color: var(--color-btn-accent-active);
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 20px;
+  }
+}
+</style>
