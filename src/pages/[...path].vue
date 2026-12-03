@@ -53,7 +53,7 @@ a {
   color: #ffffff;
   text-decoration: none;
   font-weight: 500;
-  transition: background-color 0.15s;
+  transition: background-color 150ms;
 }
 
 a:hover {

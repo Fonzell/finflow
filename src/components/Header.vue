@@ -85,15 +85,15 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: transparent;
+  background-color: transparent;
   color: var(--color-text-secondary);
   transition:
-    background-color 0.15s,
-    color 0.15s;
+    background-color 150ms,
+    color 150ms;
 }
 
 button:hover {
-  background: var(--color-surface-elevated);
+  background-color: var(--color-surface-elevated);
   color: var(--color-text-primary);
   outline: 1px solid var(--color-border);
 }
@@ -116,8 +116,8 @@ nav a {
   font-weight: 500;
   color: var(--color-text-secondary);
   transition:
-    background-color 0.15s,
-    color 0.15s;
+    background-color 150ms,
+    color 150ms;
 }
 
 nav a:hover {

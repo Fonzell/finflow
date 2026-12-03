@@ -31,7 +31,7 @@
   --color-text-primary: #000000;
   --color-text-secondary: #464646;
 
-  --color-border: #e8e8e8;
+  --color-border: #dbdbdb;
 }
 
 [data-theme='dark'] {
@@ -68,7 +68,6 @@
 }
 
 body {
-  background-color: var(--color-background);
   background-image: linear-gradient(
     to top,
     var(--color-background-glow) -20%,
