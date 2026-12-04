@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import { toRefs, useTemplateRef, watch } from 'vue'
+import { computed, ref, useTemplateRef, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import GoalPresets from '@/components/plan/GoalPresets.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import Select, { type SelectOption } from '@/components/ui/Select.vue'
-import { usePlanStore, type Currency } from '@/store.ts'
+import { useSavingsPlanStore, type Currency } from '@/store.ts'
+import BaseInput from '@/components/ui/BaseInput.vue'
 
-// const currencies: SelectOption<Currency>[] = [
-//   { value: 'RUB', label: '₽ RUB' },
-//   { value: 'USD', label: '$ USD' },
-//   { value: 'EUR', label: '€ EUR' },
-// ]
+defineExpose({ validate })
 
 const currencies = [
   { value: 'RUB', label: '₽ RUB' },
@@ -18,31 +15,70 @@ const currencies = [
   { value: 'EUR', label: '€ EUR' },
 ] as const satisfies SelectOption<Currency>[]
 
-const { plan } = storeToRefs(usePlanStore())
-const { goal, customGoalTitle, targetAmount, currency } = toRefs(plan.value)
-const customTitleInput = useTemplateRef('custom-title-input')
+const { plan } = storeToRefs(useSavingsPlanStore())
+const customTitleInput = useTemplateRef('customTitleInput')
+const targetAmountInput = useTemplateRef('targetAmountInput')
+const showErrors = ref(false)
+
+const isCustomTitleInvalid = computed(
+  () => showErrors.value && plan.value.goal === 'custom' && !plan.value.customGoalTitle.trim(),
+)
+
+const isAmountInvalid = computed(() => showErrors.value && !plan.value.targetAmount)
+
+const amountErrorMessage = computed(() =>
+  showErrors.value && plan.value.targetAmount === 0 ? 'Сумма должна быть больше нуля' : '',
+)
+
+function validate(): boolean {
+  showErrors.value = true
+
+  if (isCustomTitleInvalid.value) {
+    customTitleInput.value?.focus()
+    return false
+  }
+
+  if (isAmountInvalid.value) {
+    targetAmountInput.value?.focus()
+    return false
+  }
+
+  return true
+}
 
 watch(
-  () => goal.value === 'custom',
+  () => plan.value.goal === 'custom',
   (isCustom) => isCustom && customTitleInput.value?.focus(),
   { flush: 'post' },
 )
 </script>
 
 <template>
-  <GoalPresets v-model="goal" />
+  <GoalPresets v-model="plan.goal" />
 
-  <div v-if="goal === 'custom'">
+  <div v-if="plan.goal === 'custom'">
     <label for="goal-title">Название цели</label>
-    <input id="goal-title" ref="custom-title-input" v-model="customGoalTitle" type="text" />
+    <BaseInput
+      id="goal-title"
+      ref="customTitleInput"
+      v-model="plan.customGoalTitle"
+      :invalid="isCustomTitleInvalid"
+    />
   </div>
 
   <div>
     <label for="goal-amount">Целевая сумма</label>
     <div class="amount-row">
-      <MoneyInput id="goal-amount" v-model="targetAmount" placeholder="100 000" />
-      <Select v-model="currency" :options="currencies" aria-label="Валюта" />
+      <MoneyInput
+        id="goal-amount"
+        ref="targetAmountInput"
+        v-model="plan.targetAmount"
+        placeholder="100 000"
+        :invalid="isAmountInvalid"
+      />
+      <Select v-model="plan.currency" :options="currencies" aria-label="Валюта" />
     </div>
+    <p v-if="amountErrorMessage" class="error-text">{{ amountErrorMessage }}</p>
   </div>
 </template>
 
@@ -51,7 +87,8 @@ label {
   display: block;
   margin-bottom: 8px;
   color: var(--color-text-secondary);
-  font-size: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .amount-row {
@@ -60,19 +97,10 @@ label {
   gap: 10px;
 }
 
-input {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid var(--color-border);
-  border-radius: 12px;
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  font: inherit;
-  transition: border-color 150ms;
-  outline: none;
-}
-
-input:focus-visible {
-  border-color: var(--color-primary);
+.error-text {
+  margin-top: 6px;
+  color: var(--color-error);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 </style>

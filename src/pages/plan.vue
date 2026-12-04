@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowLeft, ArrowRight, Sparkles } from '@lucide/vue'
 import GoalStep from '@/components/plan/GoalStep.vue'
@@ -8,6 +8,9 @@ import YieldStep from '@/components/plan/YieldStep.vue'
 
 const router = useRouter()
 const currentStep = ref(1)
+const stepRef = useTemplateRef<{ validate?: () => boolean }>('stepRef')
+
+const showForecast = computed(() => currentStep.value > 1)
 
 const steps = [
   { title: 'Цель накопления', component: GoalStep },
@@ -16,6 +19,8 @@ const steps = [
 ]
 
 function nextStep() {
+  if (stepRef.value?.validate && !stepRef.value.validate()) return
+
   if (currentStep.value === 3) return router.push('/')
 
   currentStep.value++
@@ -44,9 +49,9 @@ function prevStep() {
       <h1>{{ steps[currentStep - 1]?.title }}</h1>
     </header>
 
-    <component :is="steps[currentStep - 1]?.component" />
+    <component :is="steps[currentStep - 1]?.component" ref="stepRef" />
 
-    <div class="forecast">
+    <div v-if="showForecast" class="forecast">
       <Sparkles :size="16" class="forecast-icon" />
       <span>Ориентировочный срок:</span>
       <strong>—</strong>
@@ -93,7 +98,7 @@ header {
 }
 
 .step-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--color-accent);
 }
@@ -122,12 +127,12 @@ header {
   padding: 12px 16px;
   border-radius: 12px;
   background-color: var(--color-surface-elevated);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--color-text-secondary);
 }
 
 .forecast-icon {
-  color: var(--color-accent);
+  color: var(--color-success);
   flex-shrink: 0;
 }
 
@@ -147,7 +152,7 @@ button {
   padding: 8px 16px;
   border-radius: 10px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
