@@ -1,20 +1,22 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, useTemplateRef } from 'vue'
+import BaseInput from '@/components/ui/BaseInput.vue'
+
+defineProps<{
+  invalid?: boolean
+}>()
+
+defineExpose({
+  focus: () => inputRef.value?.focus(),
+})
 
 const MAX_DIGITS = 12
-
+const inputRef = useTemplateRef('input-ref')
 const amount = defineModel<number | null>({ required: true })
-const rawDigits = ref(amount.value !== null ? String(amount.value) : '')
 
-function formatDigits(digits: string) {
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
-}
-
-watch(amount, (newVal) => {
-  const currentNum = rawDigits.value ? Number(rawDigits.value) : null
-  if (newVal !== currentNum) {
-    rawDigits.value = newVal !== null ? String(newVal) : ''
-  }
+const formattedValue = computed(() => {
+  if (amount.value === null) return ''
+  return String(amount.value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 })
 
 function onInput(event: Event) {
@@ -22,7 +24,7 @@ function onInput(event: Event) {
   const input = inputEvent.target as HTMLInputElement
   const cursor = input.selectionStart ?? input.value.length
 
-  const prevDigits = rawDigits.value
+  const prevDigits = amount.value !== null ? String(amount.value) : ''
   let nextDigits = input.value.replace(/\D/g, '').slice(0, MAX_DIGITS)
   let digitsBefore = input.value.slice(0, cursor).replace(/\D/g, '').length
 
@@ -46,16 +48,15 @@ function onInput(event: Event) {
     }
   }
 
-  rawDigits.value = nextDigits
   amount.value = nextDigits ? Number(nextDigits) : null
 
-  const formatted = formatDigits(nextDigits)
-  input.value = formatted
+  const nextFormatted = nextDigits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  input.value = nextFormatted
 
   let pos = 0
   let count = 0
-  while (pos < formatted.length && count < digitsBefore) {
-    if (/\d/.test(formatted[pos]!)) count++
+  while (pos < nextFormatted.length && count < digitsBefore) {
+    if (/\d/.test(nextFormatted[pos]!)) count++
     pos++
   }
   input.setSelectionRange(pos, pos)
@@ -63,11 +64,13 @@ function onInput(event: Event) {
 </script>
 
 <template>
-  <input
+  <BaseInput
+    ref="input-ref"
     type="text"
     inputmode="numeric"
     autocomplete="off"
-    :value="formatDigits(rawDigits)"
+    :model-value="formattedValue"
+    :invalid="invalid"
     @input="onInput"
   />
 </template>
