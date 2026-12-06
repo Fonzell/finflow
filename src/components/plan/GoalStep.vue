@@ -88,7 +88,7 @@ label {
   display: block;
   margin-bottom: 8px;
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
+  font-size: var(--text-s);
   font-weight: 500;
 }
 

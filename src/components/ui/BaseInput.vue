@@ -25,7 +25,6 @@ input {
   border-radius: 12px;
   background-color: var(--color-surface);
   color: var(--color-text-primary);
-  font: inherit;
   transition: border-color 150ms;
   outline: none;
 }

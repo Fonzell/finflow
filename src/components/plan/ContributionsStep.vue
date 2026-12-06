@@ -102,13 +102,7 @@ label {
   display: block;
   margin-bottom: 8px;
   color: var(--color-text-secondary);
-.step {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 220px;
-  border: 1px dashed var(--color-border);
-  border-radius: 12px;
+  font-size: var(--text-s);
   font-weight: 500;
 }
 

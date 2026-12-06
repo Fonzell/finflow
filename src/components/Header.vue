@@ -111,7 +111,7 @@ nav a {
   padding: 5px 10px;
   border-radius: 6px;
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: var(--text-s);
   white-space: nowrap;
   font-weight: 500;
   color: var(--color-text-secondary);
@@ -137,11 +137,11 @@ nav a.router-link-exact-active {
   }
 
   .brand {
-    font-size: 0.9rem;
+    font-size: var(--text-s);
   }
 
   nav a {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
 }
 </style>

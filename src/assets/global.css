@@ -9,9 +9,16 @@
 :root {
   --layout-max-width: 1280px;
 
+  --text-xs: 0.8125rem;
+  --text-s: 0.875rem;
+  --text-l: 1.125rem;
+  --text-xl: clamp(1.125rem, 2vw, 1.375rem);
+  --text-2xl: clamp(1.375rem, 2.5vw, 1.875rem);
+
   --color-primary: #744253;
   --color-accent: #e06349;
   --color-success: #4caf50;
+  --color-error: #dc2626;
 
   --color-primary-subtle: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
 
@@ -35,6 +42,8 @@
 }
 
 [data-theme='dark'] {
+  --color-error: #a52020;
+
   --color-btn-secondary-hover: var(--color-surface-elevated);
   --color-btn-secondary-active: #242424;
 
@@ -98,14 +107,14 @@ svg {
 }
 
 h1 {
-  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  font-size: var(--text-2xl);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02rem;
 }
 
 h2 {
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01rem;

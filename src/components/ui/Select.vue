@@ -117,7 +117,7 @@ const selectedLabel = computed(
   padding: 8px 10px;
   border-radius: 8px;
   color: var(--color-text-primary);
-  font-size: 14px;
+  font-size: var(--text-s);
   cursor: pointer;
   outline: none;
   user-select: none;
