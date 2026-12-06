@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
+import { CURRENCY_SYMBOLS, type Currency } from '@/store.ts'
 
-defineProps<{
+defineOptions({
+  inheritAttrs: false,
+})
+
+const props = defineProps<{
   invalid?: boolean
+  currency?: Currency
 }>()
 
 defineExpose({
@@ -19,12 +25,14 @@ const formattedValue = computed(() => {
   return String(amount.value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 })
 
+const currencySymbol = computed(() => (props.currency ? CURRENCY_SYMBOLS[props.currency] : ''))
+
 function onInput(event: Event) {
   const inputEvent = event as InputEvent
   const input = inputEvent.target as HTMLInputElement
   const cursor = input.selectionStart ?? input.value.length
 
-  const prevDigits = amount.value !== null ? String(amount.value) : ''
+  const prevDigits = amount.value != null ? String(amount.value) : ''
   let nextDigits = input.value.replace(/\D/g, '').slice(0, MAX_DIGITS)
   let digitsBefore = input.value.slice(0, cursor).replace(/\D/g, '').length
 
@@ -64,13 +72,55 @@ function onInput(event: Event) {
 </script>
 
 <template>
-  <BaseInput
-    ref="input-ref"
-    type="text"
-    inputmode="numeric"
-    autocomplete="off"
-    :model-value="formattedValue"
-    :invalid="invalid"
-    @input="onInput"
-  />
+  <div class="money-input">
+    <BaseInput
+      ref="input-ref"
+      v-bind="$attrs"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      :class="{ 'with-currency': Boolean(currencySymbol) }"
+      :model-value="formattedValue"
+      :invalid="invalid"
+      @input="onInput"
+    />
+
+    <div v-if="currencySymbol && formattedValue" class="mirror" aria-hidden="true">
+      <span class="ghost">{{ formattedValue }}</span>
+      <span class="symbol">&nbsp;{{ currencySymbol }}</span>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.money-input {
+  position: relative;
+  width: 100%;
+}
+
+.with-currency {
+  padding-right: 34px;
+}
+
+.mirror {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border: 2px solid transparent;
+  font: inherit;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.symbol {
+  color: var(--color-text-secondary);
+}
+</style>

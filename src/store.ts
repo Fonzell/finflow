@@ -2,7 +2,13 @@ import { defineStore } from 'pinia'
 import { useStorage } from '@vueuse/core'
 import type { GoalPreset } from '@/components/plan/GoalPresets.vue'
 
-export type Currency = 'RUB' | 'USD' | 'EUR'
+export const CURRENCY_SYMBOLS = {
+  RUB: '₽',
+  USD: '$',
+  EUR: '€',
+} as const
+
+export type Currency = keyof typeof CURRENCY_SYMBOLS
 
 export interface SavingsPlan {
   goal: GoalPreset
