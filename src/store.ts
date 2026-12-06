@@ -15,6 +15,9 @@ export interface SavingsPlan {
   customGoalTitle: string
   targetAmount: number | null
   currency: Currency
+
+  initialAmount: number | null
+  monthlyContribution: number | null
 }
 
 export const useSavingsPlanStore = defineStore('savings-plan', () => {
@@ -23,9 +26,14 @@ export const useSavingsPlanStore = defineStore('savings-plan', () => {
     customGoalTitle: '',
     targetAmount: null,
     currency: 'RUB',
+
+    initialAmount: null,
+    monthlyContribution: null,
   })
 
-  if (plan.value.targetAmount === 0) plan.value.targetAmount = null
+  if (plan.value.targetAmount === 0) {
+    plan.value.targetAmount = null
+  }
 
   return {
     plan,
