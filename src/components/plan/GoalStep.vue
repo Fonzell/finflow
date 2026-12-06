@@ -4,15 +4,16 @@ import { storeToRefs } from 'pinia'
 import GoalPresets from '@/components/plan/GoalPresets.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import Select, { type SelectOption } from '@/components/ui/Select.vue'
-import { useSavingsPlanStore, type Currency } from '@/store.ts'
+import { useSavingsPlanStore, CURRENCY_SYMBOLS, type Currency } from '@/store.ts'
 import BaseInput from '@/components/ui/BaseInput.vue'
+import ErrorText from '@/components/ui/ErrorText.vue'
 
 defineExpose({ validate })
 
 const currencies = [
-  { value: 'RUB', label: '₽ RUB' },
-  { value: 'USD', label: '$ USD' },
-  { value: 'EUR', label: '€ EUR' },
+  { value: 'RUB', label: `${CURRENCY_SYMBOLS.RUB} RUB` },
+  { value: 'USD', label: `${CURRENCY_SYMBOLS.USD} USD` },
+  { value: 'EUR', label: `${CURRENCY_SYMBOLS.EUR} EUR` },
 ] as const satisfies SelectOption<Currency>[]
 
 const { plan } = storeToRefs(useSavingsPlanStore())
@@ -73,12 +74,12 @@ watch(
         id="goal-amount"
         ref="targetAmountInput"
         v-model="plan.targetAmount"
-        placeholder="100 000"
+        :currency="plan.currency"
         :invalid="isAmountInvalid"
       />
       <Select v-model="plan.currency" :options="currencies" aria-label="Валюта" />
     </div>
-    <p v-if="amountErrorMessage" class="error-text">{{ amountErrorMessage }}</p>
+    <ErrorText :message="amountErrorMessage" />
   </div>
 </template>
 
@@ -95,12 +96,5 @@ label {
   display: grid;
   grid-template-columns: 1fr 110px;
   gap: 10px;
-}
-
-.error-text {
-  margin-top: 6px;
-  color: var(--color-error);
-  font-size: 0.8125rem;
-  font-weight: 500;
 }
 </style>
