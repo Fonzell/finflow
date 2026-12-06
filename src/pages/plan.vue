@@ -2,15 +2,21 @@
 import { computed, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowLeft, ArrowRight, Sparkles } from '@lucide/vue'
+import { storeToRefs } from 'pinia'
+import { useSavingsPlanStore } from '@/store.ts'
 import GoalStep from '@/components/plan/GoalStep.vue'
 import ContributionsStep from '@/components/plan/ContributionsStep.vue'
 import YieldStep from '@/components/plan/YieldStep.vue'
+
+const { plan } = storeToRefs(useSavingsPlanStore())
 
 const router = useRouter()
 const currentStep = ref(1)
 const stepRef = useTemplateRef<{ validate?: () => boolean }>('stepRef')
 
-const showForecast = computed(() => currentStep.value > 1)
+const hasContribution = computed(
+  () => currentStep.value > 1 && Boolean(plan.value.monthlyContribution),
+)
 
 const steps = [
   { title: 'Цель накопления', component: GoalStep },
@@ -51,7 +57,7 @@ function prevStep() {
 
     <component :is="steps[currentStep - 1]?.component" ref="stepRef" />
 
-    <div v-if="showForecast" class="forecast">
+    <div v-if="hasContribution" class="forecast">
       <Sparkles :size="16" class="forecast-icon" />
       <span>Ориентировочный срок:</span>
       <strong>—</strong>
@@ -127,7 +133,7 @@ header {
   padding: 12px 16px;
   border-radius: 12px;
   background-color: var(--color-surface-elevated);
-  font-size: 0.8125rem;
+  font-size: var(--text-xs);
   color: var(--color-text-secondary);
 }
 
@@ -151,13 +157,11 @@ footer {
 button {
   padding: 8px 16px;
   border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-s);
   font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  cursor: pointer;
   transition: background-color 150ms;
 }
 
