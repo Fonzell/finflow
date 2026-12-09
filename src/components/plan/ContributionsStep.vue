@@ -16,7 +16,6 @@ const showErrors = ref(false)
 const sliderConfig = computed(() => {
   const max = Math.max(100, Math.round((plan.value.targetAmount ?? 0) * 0.5))
   const step = Math.max(1, Math.round(max / 100))
-
   return { min: 0, max, step }
 })
 
@@ -28,7 +27,7 @@ const monthlySliderValue = computed({
 })
 
 const isInitialExceedsTarget = computed(
-  () => showErrors.value && (plan.value.initialAmount ?? 0) > (plan.value.targetAmount ?? 0),
+  () => (plan.value.initialAmount ?? 0) > (plan.value.targetAmount ?? 0),
 )
 
 const initialErrorMessage = computed(() =>
@@ -77,7 +76,7 @@ function validate(): boolean {
 
   <div>
     <label for="monthly-contribution">Ежемесячный взнос</label>
-    <div class="monthly-group">
+    <div>
       <MoneyInput
         id="monthly-contribution"
         ref="monthlyInputRef"
@@ -86,6 +85,7 @@ function validate(): boolean {
         :invalid="isMonthlyInvalid"
       />
       <Slider
+        class="slider"
         v-model="monthlySliderValue"
         :min="sliderConfig.min"
         :max="sliderConfig.max"
@@ -112,9 +112,7 @@ label {
   opacity: 0.75;
 }
 
-.monthly-group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.slider {
+  margin-top: 12px;
 }
 </style>
