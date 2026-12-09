@@ -1,20 +1,16 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { storeToRefs } from 'pinia'
-import GoalPresets from '@/components/plan/GoalPresets.vue'
+import RadioCards from '@/components/ui/RadioCards.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
-import Select, { type SelectOption } from '@/components/ui/Select.vue'
-import { useSavingsPlanStore, CURRENCY_SYMBOLS, type Currency } from '@/store.ts'
+import Select from '@/components/ui/Select.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import ErrorText from '@/components/ui/ErrorText.vue'
+import { useSavingsPlanStore } from '@/store'
+import { CURRENCY_OPTIONS, GOAL_OPTIONS, YIELD_RATES, type Currency } from '@/constants.ts'
+import { findYieldStrategy } from '@/utils'
 
 defineExpose({ validate })
-
-const currencies = [
-  { value: 'RUB', label: `${CURRENCY_SYMBOLS.RUB} RUB` },
-  { value: 'USD', label: `${CURRENCY_SYMBOLS.USD} USD` },
-  { value: 'EUR', label: `${CURRENCY_SYMBOLS.EUR} EUR` },
-] as const satisfies SelectOption<Currency>[]
 
 const { plan } = storeToRefs(useSavingsPlanStore())
 const customTitleInput = useTemplateRef('customTitleInput')
@@ -44,6 +40,10 @@ function validate(): boolean {
     return false
   }
 
+  if (plan.value.goal === 'custom') {
+    plan.value.customGoalTitle = plan.value.customGoalTitle.trim()
+  }
+
   return true
 }
 
@@ -52,6 +52,12 @@ watch(
   (isCustom) => isCustom && customTitleInput.value?.focus(),
   { flush: 'post' },
 )
+
+function onCurrencyChange(currency: Currency) {
+  if (plan.value.yieldStrategy !== 'custom')
+    return (plan.value.annualRate = YIELD_RATES[currency][plan.value.yieldStrategy])
+  plan.value.yieldStrategy = findYieldStrategy(currency, plan.value.annualRate)
+}
 </script>
 
 <template>
@@ -77,7 +83,12 @@ watch(
         :currency="plan.currency"
         :invalid="isAmountInvalid"
       />
-      <Select v-model="plan.currency" :options="currencies" aria-label="Валюта" />
+      <Select
+        v-model="plan.currency"
+        :options="CURRENCY_OPTIONS"
+        aria-label="Валюта"
+        @update:model-value="onCurrencyChange"
+      />
     </div>
     <ErrorText :message="amountErrorMessage" />
   </div>

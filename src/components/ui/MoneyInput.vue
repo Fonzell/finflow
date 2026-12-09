@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
-import { CURRENCY_SYMBOLS, type Currency } from '@/store.ts'
+import { CURRENCY_SYMBOLS, type Currency } from '@/constants.ts'
 
 defineOptions({
   inheritAttrs: false,
