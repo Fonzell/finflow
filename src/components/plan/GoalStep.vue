@@ -55,7 +55,7 @@ watch(
 </script>
 
 <template>
-  <GoalPresets v-model="plan.goal" />
+  <RadioCards v-model="plan.goal" :options="GOAL_OPTIONS" aria-label="Финансовая цель" />
 
   <div v-if="plan.goal === 'custom'">
     <label for="goal-title">Название цели</label>
