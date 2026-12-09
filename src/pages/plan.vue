@@ -7,6 +7,7 @@ import { useSavingsPlanStore } from '@/store.ts'
 import GoalStep from '@/components/plan/GoalStep.vue'
 import ContributionsStep from '@/components/plan/ContributionsStep.vue'
 import YieldStep from '@/components/plan/YieldStep.vue'
+import { calculateMonthsToGoal, formatDuration } from '@/utils'
 
 const { plan } = storeToRefs(useSavingsPlanStore())
 
@@ -14,9 +15,7 @@ const router = useRouter()
 const currentStep = ref(1)
 const stepRef = useTemplateRef<{ validate?: () => boolean }>('stepRef')
 
-const hasContribution = computed(
-  () => currentStep.value > 1 && Boolean(plan.value.monthlyContribution),
-)
+const forecastText = computed(() => formatDuration(calculateMonthsToGoal(plan.value)))
 
 const steps = [
   { title: 'Цель накопления', component: GoalStep },
@@ -57,10 +56,10 @@ function prevStep() {
 
     <component :is="steps[currentStep - 1]?.component" ref="stepRef" />
 
-    <div v-if="hasContribution" class="forecast">
+    <div v-if="currentStep > 1" class="forecast">
       <Sparkles :size="16" class="forecast-icon" />
       <span>Ориентировочный срок:</span>
-      <strong>—</strong>
+      <strong>{{ forecastText }}</strong>
     </div>
 
     <footer>
@@ -145,6 +144,7 @@ header {
 .forecast strong {
   margin-left: auto;
   color: var(--color-text-primary);
+  /* color: var(--color-success); */
   font-weight: 600;
 }
 
@@ -195,7 +195,7 @@ button {
 
 @media (max-width: 480px) {
   section {
-    padding: 20px;
+    padding: 16px;
   }
 }
 </style>
