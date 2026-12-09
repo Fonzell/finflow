@@ -1,16 +1,192 @@
+<script setup lang="ts">
+import { computed, ref, useTemplateRef } from 'vue'
+import { storeToRefs } from 'pinia'
+import RadioCards from '@/components/ui/RadioCards.vue'
+import BaseInput from '@/components/ui/BaseInput.vue'
+import Slider from '@/components/ui/Slider.vue'
+import { useSavingsPlanStore } from '@/store.ts'
+import { GOAL_MAP, YIELD_OPTIONS, YIELD_RATES, type YieldStrategy } from '@/constants.ts'
+import { findYieldStrategy, formatMoney } from '@/utils'
+import ErrorText from '../ui/ErrorText.vue'
+
+defineExpose({ validate })
+
+const MIN_RATE = 0
+const MAX_RATE = 50
+const STEP_RATE = 1
+
+const { plan } = storeToRefs(useSavingsPlanStore())
+const rateInputRef = useTemplateRef('rateInputRef')
+const showErrors = ref(false)
+
+const yieldOptions = computed(() =>
+  YIELD_OPTIONS.map((option) => {
+    const rate = YIELD_RATES[plan.value.currency][option.value]
+    const hint = rate !== null ? `${rate}%` : undefined
+    return { ...option, hint }
+  }),
+)
+
+const rateInput = computed({
+  get: () => (plan.value.annualRate === null ? '' : String(plan.value.annualRate)),
+  set: (value: string) => {
+    const parsed = value === '' ? null : Number(value)
+    plan.value.annualRate = Number.isNaN(parsed) ? null : parsed
+    plan.value.yieldStrategy = findYieldStrategy(plan.value.currency, plan.value.annualRate)
+  },
+})
+
+function onStrategyChange(strategy: YieldStrategy) {
+  if (strategy === 'custom') return rateInputRef.value?.focus()
+  plan.value.annualRate = YIELD_RATES[plan.value.currency][strategy]
+}
+
+const rateSlider = computed({
+  get: () => plan.value.annualRate ?? 0,
+  set: (rate: number) => {
+    plan.value.annualRate = rate
+    plan.value.yieldStrategy = findYieldStrategy(plan.value.currency, rate)
+  },
+})
+
+const goalTitle = computed(() => {
+  if (plan.value.goal === 'custom') return plan.value.customGoalTitle
+  return GOAL_MAP[plan.value.goal].label
+})
+
+const rateErrorMessage = computed(() => {
+  return plan.value.annualRate !== null && plan.value.annualRate < 0
+    ? 'Доходность не может быть отрицательной'
+    : ''
+})
+
+const isRateInvalid = computed(
+  () => Boolean(rateErrorMessage.value) || (showErrors.value && plan.value.annualRate === null),
+)
+
+function validate(): boolean {
+  showErrors.value = true
+
+  if (isRateInvalid.value) {
+    rateInputRef.value?.focus()
+    return false
+  }
+
+  return true
+}
+</script>
+
 <template>
-  <div class="step">Step 3</div>
+  <RadioCards
+    v-model="plan.yieldStrategy"
+    :options="yieldOptions"
+    aria-label="Стратегия доходности"
+    @update:model-value="onStrategyChange"
+  />
+
+  <div>
+    <label for="annual-rate">Ожидаемая доходность (% годовых)</label>
+    <div class="rate-group">
+      <div class="rate-input">
+        <BaseInput
+          id="annual-rate"
+          ref="rateInputRef"
+          v-model="rateInput"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="any"
+          :invalid="isRateInvalid"
+        />
+        <span class="suffix" aria-hidden="true">%</span>
+      </div>
+
+      <Slider
+        v-model="rateSlider"
+        :min="MIN_RATE"
+        :max="MAX_RATE"
+        :step="STEP_RATE"
+        aria-label="Ожидаемая доходность"
+      />
+
+      <ErrorText :message="rateErrorMessage" />
+    </div>
+  </div>
+
+  <div>
+    <p class="summary-label">Итоговые параметры плана</p>
+    <dl class="summary">
+      <div class="row">
+        <dt>Цель</dt>
+        <dd>{{ goalTitle }}</dd>
+      </div>
+      <div class="row">
+        <dt>Целевая сумма</dt>
+        <dd>{{ formatMoney(plan.targetAmount, plan.currency) }}</dd>
+      </div>
+      <div class="row">
+        <dt>Стартовый капитал</dt>
+        <dd>{{ formatMoney(plan.initialAmount, plan.currency) }}</dd>
+      </div>
+      <div class="row">
+        <dt>Ежемесячный взнос</dt>
+        <dd>{{ formatMoney(plan.monthlyContribution, plan.currency) }}</dd>
+      </div>
+    </dl>
+  </div>
 </template>
 
 <style scoped>
-.step {
+label,
+.summary-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+
+.rate-input {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.rate-input input {
+  padding-right: 36px;
+}
+
+.suffix {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  font-size: var(--text-xs);
+}
+
+.row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 220px;
-  border: 1px dashed var(--color-border);
-  border-radius: 12px;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+dt {
   color: var(--color-text-secondary);
-  font-size: 14px;
+}
+
+dd {
+  color: var(--color-text-primary);
+  font-weight: 500;
 }
 </style>

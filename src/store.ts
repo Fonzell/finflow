@@ -10,6 +10,9 @@ export interface SavingsPlan {
 
   initialAmount: number | null
   monthlyContribution: number | null
+
+  yieldStrategy: YieldStrategy
+  annualRate: number | null
 }
 
 export const useSavingsPlanStore = defineStore('savings-plan', () => {
@@ -21,10 +24,17 @@ export const useSavingsPlanStore = defineStore('savings-plan', () => {
 
     initialAmount: null,
     monthlyContribution: null,
+
+    yieldStrategy: 'none',
+    annualRate: 0,
   })
 
   if (plan.value.targetAmount === 0) {
     plan.value.targetAmount = null
+  }
+
+  if (plan.value.monthlyContribution === 0) {
+    plan.value.monthlyContribution = null
   }
 
   return {
