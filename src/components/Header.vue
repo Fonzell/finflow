@@ -33,11 +33,11 @@ const toggleTheme = () => {
 
       <nav aria-label="Основная навигация">
         <RouterLink to="/plan">
-          <Target :size="15" />
+          <Target :size="15" aria-hidden="true" />
           <span>Новый план</span>
         </RouterLink>
         <RouterLink to="/">
-          <ChartNoAxesColumn :size="15" />
+          <ChartNoAxesColumn :size="15" aria-hidden="true" />
           <span>Обзор</span>
         </RouterLink>
       </nav>
@@ -47,8 +47,8 @@ const toggleTheme = () => {
         :aria-label="mode === 'dark' ? 'Светлая тема' : 'Темная тема'"
         @click="toggleTheme"
       >
-        <Sun v-if="mode === 'dark'" :size="17" />
-        <Moon v-else :size="17" />
+        <Sun v-if="mode === 'dark'" :size="17" aria-hidden="true" />
+        <Moon v-else :size="17" aria-hidden="true" />
       </button>
     </div>
   </header>

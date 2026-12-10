@@ -76,23 +76,21 @@ function validate(): boolean {
 
   <div>
     <label for="monthly-contribution">Ежемесячный взнос</label>
-    <div>
-      <MoneyInput
-        id="monthly-contribution"
-        ref="monthlyInputRef"
-        v-model="plan.monthlyContribution"
-        :currency="plan.currency"
-        :invalid="isMonthlyInvalid"
-      />
-      <Slider
-        class="slider"
-        v-model="monthlySliderValue"
-        :min="sliderConfig.min"
-        :max="sliderConfig.max"
-        :step="sliderConfig.step"
-        aria-label="Ежемесячный взнос"
-      />
-    </div>
+    <MoneyInput
+      id="monthly-contribution"
+      ref="monthlyInputRef"
+      v-model="plan.monthlyContribution"
+      :currency="plan.currency"
+      :invalid="isMonthlyInvalid"
+    />
+    <Slider
+      class="slider"
+      v-model="monthlySliderValue"
+      :min="sliderConfig.min"
+      :max="sliderConfig.max"
+      :step="sliderConfig.step"
+      aria-label="Ежемесячный взнос"
+    />
     <ErrorText :message="monthlyErrorMessage" />
   </div>
 </template>

@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
   <div class="error-wrap" :class="{ visible: Boolean(message) }">
-    <p class="error-text">{{ message }}</p>
+    <p class="error-text" role="alert">{{ message }}</p>
   </div>
 </template>
 

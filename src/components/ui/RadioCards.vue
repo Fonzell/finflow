@@ -24,7 +24,7 @@ const model = defineModel<Type>({ required: true })
       :value="option.value"
       class="card"
     >
-      <component :is="option.icon" :size="20" class="icon" />
+      <component :is="option.icon" :size="20" class="icon" aria-hidden="true" />
       <span class="label">{{ option.label }}</span>
       <span v-if="option.hint" class="hint">{{ option.hint }}</span>
     </RadioGroupItem>
