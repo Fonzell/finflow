@@ -9,7 +9,9 @@ import ContributionsStep from '@/components/plan/ContributionsStep.vue'
 import YieldStep from '@/components/plan/YieldStep.vue'
 import { calculateMonthsToGoal, formatDuration } from '@/utils'
 
-const { plan } = storeToRefs(useSavingsPlanStore())
+const store = useSavingsPlanStore()
+const { plan } = storeToRefs(store)
+const { savePlan } = store
 
 const router = useRouter()
 const currentStep = ref(1)
@@ -26,7 +28,10 @@ const steps = [
 function nextStep() {
   if (stepRef.value?.validate && !stepRef.value.validate()) return
 
-  if (currentStep.value === 3) return router.push('/')
+  if (currentStep.value === 3) {
+    savePlan()
+    return router.push('/')
+  }
 
   currentStep.value++
 }
@@ -194,7 +199,7 @@ button {
 }
 
 @media (max-width: 480px) {
-  section {
+  form {
     padding: 16px;
   }
 }
