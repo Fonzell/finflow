@@ -1,66 +1,14 @@
 <script setup lang="ts">
-import { SearchX, ArrowRight } from '@lucide/vue'
+import { SearchX } from '@lucide/vue'
+import EmptyState from '@/components/ui/EmptyState.vue'
 </script>
 
 <template>
-  <section>
-    <div class="icon">
-      <SearchX :size="30" />
-    </div>
-
-    <h1>Страница не найдена</h1>
-    <p>Вероятно, в адресе допущена опечатка.</p>
-
-    <RouterLink to="/">
-      <span>Перейти к обзору</span>
-      <ArrowRight :size="16" />
-    </RouterLink>
-  </section>
+  <EmptyState
+    :icon="SearchX"
+    title="Страница не найдена"
+    description="Вероятно, в адресе допущена опечатка."
+    action-label="Перейти к обзору"
+    action-to="/"
+  />
 </template>
-
-<style scoped>
-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: auto;
-}
-
-.icon {
-  padding: 14px;
-  border-radius: 12px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  color: var(--color-accent);
-}
-
-h1 {
-  margin-block: 10px 5px;
-}
-
-p {
-  color: var(--color-text-secondary);
-}
-
-a {
-  margin-top: 30px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: var(--color-primary);
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background-color 150ms;
-}
-
-a:hover {
-  background-color: var(--color-btn-primary-hover);
-}
-
-a:active {
-  background-color: var(--color-btn-primary-active);
-}
-</style>
