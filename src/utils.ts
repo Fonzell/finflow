@@ -53,3 +53,7 @@ export function formatDuration(months: number | null): string {
 
   return parts.join(' ')
 }
+
+export function getGoalTitle(plan: Plan): string {
+  return plan.goal === 'custom' ? plan.customGoalTitle : GOAL_MAP[plan.goal].label
+}

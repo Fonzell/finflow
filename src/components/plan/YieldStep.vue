@@ -5,9 +5,9 @@ import RadioCards from '@/components/ui/RadioCards.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import Slider from '@/components/ui/Slider.vue'
 import { useSavingsPlanStore } from '@/store.ts'
-import { GOAL_MAP, YIELD_OPTIONS, YIELD_RATES, type YieldStrategy } from '@/constants.ts'
-import { findYieldStrategy, formatMoney } from '@/utils'
-import ErrorText from '../ui/ErrorText.vue'
+import { YIELD_OPTIONS, YIELD_RATES, type YieldStrategy } from '@/constants.ts'
+import { findYieldStrategy, formatMoney, getGoalTitle } from '@/utils'
+import ErrorText from '@/components/ui/ErrorText.vue'
 
 defineExpose({ validate })
 
@@ -47,11 +47,6 @@ const rateSlider = computed({
     plan.value.annualRate = rate
     plan.value.yieldStrategy = findYieldStrategy(plan.value.currency, rate)
   },
-})
-
-const goalTitle = computed(() => {
-  if (plan.value.goal === 'custom') return plan.value.customGoalTitle
-  return GOAL_MAP[plan.value.goal].label
 })
 
 const rateErrorMessage = computed(() => {
