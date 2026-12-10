@@ -113,32 +113,32 @@ function validate(): boolean {
     </div>
   </div>
 
-  <div>
-    <p class="summary-label">Итоговые параметры плана</p>
+  <section aria-labelledby="summary-title">
+    <h2 id="summary-title">Итоговые параметры плана</h2>
     <dl class="summary">
-      <div class="row">
+      <div>
         <dt>Цель</dt>
-        <dd>{{ goalTitle }}</dd>
+        <dd>{{ getGoalTitle(plan) }}</dd>
       </div>
-      <div class="row">
+      <div>
         <dt>Целевая сумма</dt>
         <dd>{{ formatMoney(plan.targetAmount, plan.currency) }}</dd>
       </div>
-      <div class="row">
+      <div>
         <dt>Стартовый капитал</dt>
         <dd>{{ formatMoney(plan.initialAmount, plan.currency) }}</dd>
       </div>
-      <div class="row">
+      <div>
         <dt>Ежемесячный взнос</dt>
         <dd>{{ formatMoney(plan.monthlyContribution, plan.currency) }}</dd>
       </div>
     </dl>
-  </div>
+  </section>
 </template>
 
 <style scoped>
 label,
-.summary-label {
+h2 {
   display: block;
   margin-bottom: 8px;
   color: var(--color-text-secondary);
@@ -174,7 +174,7 @@ label,
   font-size: var(--text-xs);
 }
 
-.row {
+.summary > * {
   display: flex;
   align-items: center;
   justify-content: space-between;

@@ -37,7 +37,7 @@ function prevStep() {
 </script>
 
 <template>
-  <section>
+  <form @submit.prevent="nextStep" novalidate>
     <header>
       <div class="progress">
         <span class="step-label">Шаг {{ currentStep }} из 3</span>
@@ -56,8 +56,8 @@ function prevStep() {
 
     <component :is="steps[currentStep - 1]?.component" ref="stepRef" />
 
-    <div v-if="currentStep > 1" class="forecast">
-      <Sparkles :size="16" class="forecast-icon" />
+    <div v-if="currentStep > 1" class="forecast" aria-live="polite">
+      <Sparkles :size="16" class="forecast-icon" aria-hidden="true" />
       <span>Ориентировочный срок:</span>
       <strong>{{ forecastText }}</strong>
     </div>
@@ -68,16 +68,16 @@ function prevStep() {
         <span>Назад</span>
       </button>
 
-      <button type="button" class="next" @click="nextStep">
+      <button type="submit" class="next">
         <span>{{ currentStep === 3 ? 'Перейти к обзору' : 'Далее' }}</span>
         <ArrowRight :size="16" />
       </button>
     </footer>
-  </section>
+  </form>
 </template>
 
 <style scoped>
-section {
+form {
   display: flex;
   flex-direction: column;
   gap: 24px;

@@ -1,6 +1,6 @@
-import { CURRENCY_SYMBOLS, YIELD_OPTIONS, YIELD_RATES } from '@/constants.ts'
+import { CURRENCY_SYMBOLS, GOAL_MAP, YIELD_OPTIONS, YIELD_RATES } from '@/constants.ts'
 import { type Currency, type YieldStrategy } from '@/constants.ts'
-import type { SavingsPlan } from './store'
+import type { Plan } from '@/store.ts'
 
 const MONTHS_IN_YEAR = 12
 const PERCENT_DIVISOR = 100
@@ -20,7 +20,7 @@ export function findYieldStrategy(currency: Currency, rate: number | null): Yiel
   return matched ? matched.value : 'custom'
 }
 
-export function calculateMonthsToGoal(plan: SavingsPlan) {
+export function calculateMonthsToGoal(plan: Plan) {
   const target = plan.targetAmount ?? 0
   const initial = plan.initialAmount ?? 0
   const contribution = plan.monthlyContribution ?? 0

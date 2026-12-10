@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { useStorage } from '@vueuse/core'
 import type { Currency, Goal, YieldStrategy } from '@/constants.ts'
 
-export interface SavingsPlan {
+export interface Plan {
   goal: Goal
   customGoalTitle: string
   targetAmount: number | null
@@ -15,8 +15,11 @@ export interface SavingsPlan {
   annualRate: number | null
 }
 
-export const useSavingsPlanStore = defineStore('savings-plan', () => {
-  const plan = useStorage<SavingsPlan>('savings-plan', {
+export interface SavedPlan extends Plan {
+  id: string
+}
+
+const DEFAULT_PLAN: Plan = {
     goal: 'savings',
     customGoalTitle: '',
     targetAmount: null,
