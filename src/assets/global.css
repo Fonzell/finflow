@@ -37,6 +37,8 @@
   --color-text-secondary: #464646;
 
   --color-border: #dbdbdb;
+
+  --color-chip-active: var(--color-surface);
 }
 
 [data-theme='dark'] {
@@ -55,6 +57,8 @@
   --color-text-secondary: #bbbbbb;
 
   --color-border: #212521;
+
+  --color-chip-active: var(--color-surface-elevated);
 }
 
 *,

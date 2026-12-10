@@ -1,0 +1,132 @@
+<script setup lang="ts">
+import { X } from '@lucide/vue'
+import type { SavedPlan } from '@/store.ts'
+import { GOAL_MAP } from '@/constants.ts'
+import { formatMoney, getGoalTitle } from '@/utils.ts'
+
+defineProps<{
+  plans: SavedPlan[]
+}>()
+
+const emit = defineEmits<{
+  remove: [id: string]
+}>()
+
+const selectedId = defineModel<string>({ required: true })
+
+function selectPlan(id: string, event: MouseEvent) {
+  selectedId.value = id
+  const chip = (event.currentTarget as HTMLElement).closest('.chip')
+  chip?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+}
+</script>
+
+<template>
+  <div class="chips">
+    <div
+      v-for="item in plans"
+      :key="item.id"
+      class="chip"
+      :class="{ active: item.id === selectedId }"
+    >
+      <button
+        type="button"
+        class="btn-action"
+        :aria-pressed="item.id === selectedId"
+        @click="selectPlan(item.id, $event)"
+      >
+        <component :is="GOAL_MAP[item.goal].icon" :size="15" aria-hidden="true" />
+        <span class="title">{{ getGoalTitle(item) }}</span>
+        <span class="amount">{{ formatMoney(item.targetAmount, item.currency) }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-remove"
+        :aria-label="`Удалить план ${getGoalTitle(item)}`"
+        @click="emit('remove', item.id)"
+      >
+        <X :size="14" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.chips {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.chip:hover,
+.chip.active {
+  background-color: var(--color-chip-active);
+}
+
+.chip:hover .title,
+.chip.active .title {
+  color: var(--color-text-primary);
+}
+
+.btn-action,
+.btn-remove {
+  background-color: transparent;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 9999px;
+  font-size: var(--text-s);
+}
+
+.title {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.amount {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.btn-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 9999px;
+  color: var(--color-text-secondary);
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.btn-remove:hover {
+  background-color: var(--color-error);
+  color: #ffffff;
+}
+</style>
