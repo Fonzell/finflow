@@ -1,0 +1,151 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { Calendar, PiggyBank, TrendingUp, Wallet, type LucideIcon } from '@lucide/vue'
+import type { Plan } from '@/store.ts'
+import { calculatePlan, formatMoney } from '@/utils.ts'
+
+interface Metric {
+  label: string
+  badge: string
+  value: string
+  hint: string
+  icon: LucideIcon
+}
+
+const props = defineProps<{ plan: Plan }>()
+
+const metrics = computed<Metric[]>(() => {
+  const { plan } = props
+  const data = calculatePlan(plan)
+
+  return [
+    {
+      label: 'Срок цели',
+      badge: data.targetDate,
+      value: data.duration,
+      hint: `При взносе ${formatMoney(plan.monthlyContribution, plan.currency)}/мес.`,
+      icon: Calendar,
+    },
+    {
+      label: 'Собственные взносы',
+      badge: `${data.contributedShare}%`,
+      value: formatMoney(data.totalContributed, plan.currency),
+      hint: 'Стартовый капитал и пополнения',
+      icon: PiggyBank,
+    },
+    {
+      label: 'Доход от процентов',
+      badge: `+${data.yieldPercent}%`,
+      value: `+${formatMoney(data.totalInterest, plan.currency)}`,
+      hint: 'Прирост к собственным взносам',
+      icon: TrendingUp,
+    },
+    {
+      label: 'Итоговый капитал',
+      badge: data.surplus > 0 ? `+${formatMoney(data.surplus, plan.currency)}` : '100%',
+      value: formatMoney(data.finalBalance, plan.currency),
+      hint: `Цель: ${formatMoney(plan.targetAmount, plan.currency)}`,
+      icon: Wallet,
+    },
+  ]
+})
+</script>
+
+<template>
+  <div class="grid">
+    <div v-for="metric in metrics" :key="metric.label" class="card">
+      <div class="header">
+        <div class="title">
+          <component :is="metric.icon" :size="15" class="icon" aria-hidden="true" />
+          <span class="label">{{ metric.label }}</span>
+        </div>
+        <span class="badge">{{ metric.badge }}</span>
+      </div>
+      <span class="value">{{ metric.value }}</span>
+      <p class="hint">{{ metric.hint }}</p>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: var(--text-s);
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.card:nth-child(n + 3) .badge {
+  background-color: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.value {
+  align-self: center;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

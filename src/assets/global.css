@@ -11,7 +11,8 @@
 
   --text-xs: 0.8125rem;
   --text-s: 0.875rem;
-  --text-xl: clamp(1.375rem, 2.5vw, 1.875rem);
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.375rem, 2.5vw, 1.875rem);
 
   --color-primary: #744253;
   --color-accent: #e06349;
