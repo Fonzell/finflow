@@ -3,18 +3,14 @@ import { computed, useTemplateRef } from 'vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import { CURRENCY_SYMBOLS, type Currency } from '@/constants.ts'
 
-defineOptions({
-  inheritAttrs: false,
-})
+defineOptions({ inheritAttrs: false })
+
+defineExpose({ focus: () => inputRef.value?.focus() })
 
 const props = defineProps<{
   invalid?: boolean
   currency?: Currency
 }>()
-
-defineExpose({
-  focus: () => inputRef.value?.focus(),
-})
 
 const MAX_DIGITS = 12
 const inputRef = useTemplateRef('input-ref')

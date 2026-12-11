@@ -9,9 +9,7 @@ export interface RadioCardOption<Type extends string = string> {
   hint?: string
 }
 
-defineProps<{
-  options: readonly RadioCardOption<Type>[]
-}>()
+defineProps<{ options: readonly RadioCardOption<Type>[] }>()
 
 const model = defineModel<Type>({ required: true })
 </script>

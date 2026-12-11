@@ -4,13 +4,9 @@ import type { SavedPlan } from '@/store.ts'
 import { GOAL_MAP } from '@/constants.ts'
 import { formatMoney, getGoalTitle } from '@/utils.ts'
 
-defineProps<{
-  plans: SavedPlan[]
-}>()
+defineProps<{ plans: SavedPlan[] }>()
 
-const emit = defineEmits<{
-  remove: [id: string]
-}>()
+const emit = defineEmits<{ remove: [id: string] }>()
 
 const selectedId = defineModel<string>({ required: true })
 

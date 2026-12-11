@@ -1,13 +1,9 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
 
-defineProps<{
-  invalid?: boolean
-}>()
+defineProps<{ invalid?: boolean }>()
 
-defineExpose({
-  focus: () => inputRef.value?.focus(),
-})
+defineExpose({ focus: () => inputRef.value?.focus() })
 
 const model = defineModel<string>({ default: '' })
 const inputRef = useTemplateRef('input')
