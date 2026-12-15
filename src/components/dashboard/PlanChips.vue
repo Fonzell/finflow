@@ -31,7 +31,7 @@ function selectPlan(id: string, event: MouseEvent) {
         :aria-pressed="item.id === selectedId"
         @click="selectPlan(item.id, $event)"
       >
-        <component :is="GOAL_MAP[item.goal].icon" :size="15" aria-hidden="true" />
+        <component :is="GOAL_MAP[item.goal].icon" :size="15" class="icon" aria-hidden="true" />
         <span class="title">{{ getGoalTitle(item) }}</span>
         <span class="amount">{{ formatMoney(item.targetAmount, item.currency) }}</span>
       </button>
@@ -97,13 +97,19 @@ function selectPlan(id: string, event: MouseEvent) {
   font-size: var(--text-s);
 }
 
-.title {
-  font-weight: 500;
+:is(.title, .amount, .btn-remove) {
   color: var(--color-text-secondary);
 }
 
+.icon {
+  color: var(--color-text-primary);
+}
+
+.title {
+  font-weight: 500;
+}
+
 .amount {
-  color: var(--color-text-secondary);
   font-size: var(--text-xs);
 }
 
@@ -115,7 +121,6 @@ function selectPlan(id: string, event: MouseEvent) {
   height: 22px;
   margin-right: 10px;
   border-radius: 9999px;
-  color: var(--color-text-secondary);
   transition:
     background-color 150ms,
     color 150ms;

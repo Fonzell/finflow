@@ -1,0 +1,55 @@
+@import 'frappe-charts/dist/frappe-charts.min.css';
+
+.chart-container {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+
+  --charts-label-color: var(--color-text-secondary);
+  --charts-axis-line-color: var(--color-border);
+  --charts-legend-label: var(--color-text-secondary);
+  --charts-tooltip-bg: var(--color-surface-elevated);
+  --charts-tooltip-title: var(--color-text-secondary);
+  --charts-tooltip-label: var(--color-text-secondary);
+  --charts-tooltip-value: var(--color-text-primary);
+  --charts-dataset-circle-stroke: var(--color-surface);
+}
+
+.chart-container .y-markers line {
+  stroke: var(--color-text-primary) !important;
+}
+
+.chart-container .y-markers text {
+  fill: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.chart-container .graph-svg-tip {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.chart-container .chart-label {
+  transform: translateY(-2px);
+}
+
+.chart-container .bar-chart + .chart-legend {
+  translate: 0 6px;
+}
+
+.chart-container .donut-legend-item:nth-child(1) {
+  transform: translate(0, 21px);
+}
+
+.chart-container .donut-legend-item:nth-child(2) {
+  transform: translate(0, 53px);
+}
+
+.chart-container .donut-legend-item:nth-child(3) {
+  transform: translate(0, 85px);
+}
+
+.chart-container .donut-center-value {
+  font-size: var(--text-l);
+  font-weight: 600;
+  fill: var(--color-text-primary);
+}

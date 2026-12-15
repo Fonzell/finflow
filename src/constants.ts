@@ -1,4 +1,4 @@
-import { Shield, CarFront, House, Plane, GraduationCap, Plus } from '@lucide/vue'
+import { Shield, CarFront, House, Plane, GraduationCap, Flag } from '@lucide/vue'
 import { Wallet, ShieldCheck, TrendingUp, SlidersHorizontal } from '@lucide/vue'
 import type { RadioCardOption } from '@/components/ui/RadioCards.vue'
 import type { SelectOption } from '@/components/ui/Select.vue'
@@ -19,7 +19,7 @@ export const GOAL_OPTIONS = [
   { value: 'housing', label: 'Жильё', icon: House },
   { value: 'travel', label: 'Путешествие', icon: Plane },
   { value: 'education', label: 'Образование', icon: GraduationCap },
-  { value: 'custom', label: 'Своя цель', icon: Plus },
+  { value: 'custom', label: 'Своя цель', icon: Flag },
 ] as const satisfies RadioCardOption[]
 
 type GoalOption = (typeof GOAL_OPTIONS)[number]

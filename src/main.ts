@@ -1,4 +1,5 @@
 import '@/assets/global.css'
+import '@/assets/frappe-charts.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'

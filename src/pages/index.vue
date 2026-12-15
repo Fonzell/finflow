@@ -6,6 +6,7 @@ import PlanChips from '@/components/dashboard/PlanChips.vue'
 import { useSavingsPlanStore } from '@/store.ts'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import MetricCards from '@/components/dashboard/MetricCards.vue'
+import GrowthChart from '@/components/dashboard/GrowthChart.vue'
 
 const store = useSavingsPlanStore()
 const { plans } = storeToRefs(store)
@@ -23,8 +24,10 @@ function handleRemove(id: string) {
 
 <template>
   <div v-if="activePlan" class="dashboard">
+    <h1 class="sr-only">Обзор накоплений</h1>
     <PlanChips v-model="selectedPlanId" :plans @remove="handleRemove" />
     <MetricCards :plan="activePlan" />
+    <GrowthChart :plan="activePlan" />
   </div>
 
   <EmptyState
@@ -38,6 +41,15 @@ function handleRemove(id: string) {
 </template>
 
 <style scoped>
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .dashboard {
   display: flex;
   flex-direction: column;
