@@ -7,7 +7,8 @@ import { useSavingsPlanStore } from '@/store.ts'
 import GoalStep from '@/components/plan/GoalStep.vue'
 import ContributionsStep from '@/components/plan/ContributionsStep.vue'
 import YieldStep from '@/components/plan/YieldStep.vue'
-import { calculateMonthsToGoal, formatDuration } from '@/utils'
+import { calculateMonthsToGoal } from '@/utils/calculations'
+import { formatDuration } from '@/utils/format'
 
 const store = useSavingsPlanStore()
 const { plan } = storeToRefs(store)
@@ -149,7 +150,6 @@ header {
 .forecast strong {
   margin-left: auto;
   color: var(--color-text-primary);
-  /* color: var(--color-success); */
   font-weight: 600;
 }
 

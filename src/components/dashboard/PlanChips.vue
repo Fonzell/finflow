@@ -2,7 +2,7 @@
 import { X } from '@lucide/vue'
 import type { SavedPlan } from '@/store.ts'
 import { GOAL_MAP } from '@/constants.ts'
-import { formatMoney, getGoalTitle } from '@/utils.ts'
+import { formatMoney, getGoalTitle } from '@/utils/format'
 
 defineProps<{ plans: SavedPlan[] }>()
 

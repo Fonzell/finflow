@@ -6,8 +6,9 @@ import BaseInput from '@/components/ui/BaseInput.vue'
 import Slider from '@/components/ui/Slider.vue'
 import { useSavingsPlanStore } from '@/store.ts'
 import { YIELD_OPTIONS, YIELD_RATES, type YieldStrategy } from '@/constants.ts'
-import { findYieldStrategy, formatMoney, getGoalTitle } from '@/utils'
+import { formatMoney, getGoalTitle } from '@/utils/format'
 import ErrorText from '@/components/ui/ErrorText.vue'
+import { findYieldStrategy } from '@/utils/calculations'
 
 defineExpose({ validate })
 

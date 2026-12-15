@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Calendar, PiggyBank, TrendingUp, Wallet, type LucideIcon } from '@lucide/vue'
-import type { Plan } from '@/store.ts'
-import { calculatePlan, formatMoney } from '@/utils.ts'
+import { calculatePlan } from '@/utils/calculations'
+import { formatMoney } from '@/utils/format'
 
 interface Metric {
   label: string

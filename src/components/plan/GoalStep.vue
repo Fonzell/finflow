@@ -8,7 +8,7 @@ import BaseInput from '@/components/ui/BaseInput.vue'
 import ErrorText from '@/components/ui/ErrorText.vue'
 import { useSavingsPlanStore } from '@/store'
 import { CURRENCY_OPTIONS, GOAL_OPTIONS, YIELD_RATES, type Currency } from '@/constants.ts'
-import { findYieldStrategy } from '@/utils'
+import { findYieldStrategy } from '@/utils/calculations'
 
 defineExpose({ validate })
 
