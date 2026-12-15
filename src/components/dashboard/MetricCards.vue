@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Calendar, PiggyBank, TrendingUp, Wallet, type LucideIcon } from '@lucide/vue'
+import type { SavedPlan } from '@/store.ts'
 import { calculatePlan } from '@/utils/calculations'
 import { formatMoney } from '@/utils/format'
 
@@ -12,7 +13,7 @@ interface Metric {
   icon: LucideIcon
 }
 
-const props = defineProps<{ plan: Plan }>()
+const props = defineProps<{ plan: SavedPlan }>()
 
 const metrics = computed<Metric[]>(() => {
   const { plan } = props
@@ -34,9 +35,9 @@ const metrics = computed<Metric[]>(() => {
       icon: PiggyBank,
     },
     {
-      label: 'Доход от процентов',
-      badge: `+${data.yieldPercent}%`,
-      value: `+${formatMoney(data.totalInterest, plan.currency)}`,
+      label: 'Доход',
+      badge: `+${formatMoney(data.avgMonthlyProfit, plan.currency)}/мес.`,
+      value: `+${formatMoney(data.totalProfit, plan.currency)}`,
       hint: 'Прирост к собственным взносам',
       icon: TrendingUp,
     },
@@ -95,13 +96,13 @@ const metrics = computed<Metric[]>(() => {
 
 .title {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--color-text-secondary);
 }
 
 .icon {
   flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .label {
@@ -143,7 +144,7 @@ const metrics = computed<Metric[]>(() => {
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
   }

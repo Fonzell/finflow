@@ -17,6 +17,10 @@ export interface Plan {
 
 export interface SavedPlan extends Plan {
   id: string
+  targetAmount: number
+  initialAmount: number
+  monthlyContribution: number
+  annualRate: number
 }
 
 const DEFAULT_PLAN: Plan = {
@@ -73,7 +77,14 @@ export const useSavingsPlanStore = defineStore('savings-plan', () => {
   }
 
   function savePlan() {
-    plans.value.push({ id: crypto.randomUUID(), ...plan.value })
+    plans.value.push({
+      ...plan.value,
+      id: crypto.randomUUID(),
+      targetAmount: plan.value.targetAmount!,
+      initialAmount: plan.value.initialAmount ?? 0,
+      monthlyContribution: plan.value.monthlyContribution!,
+      annualRate: plan.value.annualRate!,
+    })
     plan.value = { ...DEFAULT_PLAN }
   }
 
