@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { Target } from '@lucide/vue'
 import PlanChips from '@/components/dashboard/PlanChips.vue'
-import { useSavingsPlanStore } from '@/store.ts'
+import { useSavingsPlanStore, type SavedPlan } from '@/store.ts'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import MetricCards from '@/components/dashboard/MetricCards.vue'
 import GrowthChart from '@/components/dashboard/GrowthChart.vue'
 import DonutChart from '@/components/dashboard/DonutChart.vue'
+import PlanParams from '@/components/dashboard/PlanParams.vue'
+import PlanSimulator from '@/components/dashboard/PlanSimulator.vue'
 
 const store = useSavingsPlanStore()
 const { plans } = storeToRefs(store)
@@ -17,20 +19,28 @@ const selectedPlanId = ref(plans.value[0]?.id ?? '')
 
 const activePlan = computed(() => plans.value.find((item) => item.id === selectedPlanId.value))
 
-function handleRemove(id: string) {
+const simulatedPlan = ref<SavedPlan>()
+
+watch(activePlan, (plan) => (simulatedPlan.value = plan ? { ...plan } : undefined), {
+  immediate: true,
+})
+
+function handlePlanRemove(id: string) {
   removePlan(id)
   if (selectedPlanId.value === id) selectedPlanId.value = plans.value[0]?.id ?? ''
 }
 </script>
 
 <template>
-  <div v-if="activePlan" class="dashboard">
+  <div v-if="simulatedPlan && activePlan" class="dashboard">
     <h1 class="sr-only">Обзор накоплений</h1>
-    <PlanChips v-model="selectedPlanId" :plans @remove="handleRemove" />
-    <MetricCards :plan="activePlan" />
-    <GrowthChart :plan="activePlan" />
+    <PlanChips v-model="selectedPlanId" :plans @remove="handlePlanRemove" />
+    <MetricCards :plan="simulatedPlan" />
+    <GrowthChart :plan="simulatedPlan" />
     <div class="details">
-      <DonutChart :plan="activePlan" />
+      <DonutChart :plan="simulatedPlan" />
+      <PlanParams :plan="activePlan" />
+      <PlanSimulator v-model="simulatedPlan" :plan="activePlan" />
     </div>
   </div>
 
@@ -68,8 +78,22 @@ function handleRemove(id: string) {
 
 @media (max-width: 1100px) {
   .details {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .details > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 780px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .details > :nth-child(1) {
+    padding-bottom: 40px;
   }
 }
 </style>
