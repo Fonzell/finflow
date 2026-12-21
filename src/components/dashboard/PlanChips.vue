@@ -127,7 +127,7 @@ function selectPlan(id: string, event: MouseEvent) {
 }
 
 .btn-remove:hover {
-  background-color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error), var(--color-background) 20%);
   color: #ffffff;
 }
 </style>

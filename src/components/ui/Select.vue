@@ -18,16 +18,14 @@ export interface SelectOption<Type extends string = string> {
   label: string
 }
 
-const props = defineProps<{
+const { options, placeholder } = defineProps<{
   options: readonly SelectOption<Type>[]
   placeholder?: string
 }>()
 
 const model = defineModel<Type>({ required: true })
 
-const selectedLabel = computed(
-  () => props.options.find((option) => option.value === model.value)?.label,
-)
+const selectedLabel = computed(() => options.find((option) => option.value === model.value)?.label)
 </script>
 
 <template>

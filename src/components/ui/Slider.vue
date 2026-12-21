@@ -8,24 +8,18 @@ export interface SliderProps {
   step?: number
 }
 
-const props = withDefaults(defineProps<SliderProps>(), {
-  min: 0,
-  max: 100,
-  step: 1,
-})
+const { min = 0, max = 100, step = 1 } = defineProps<SliderProps>()
 
 const model = defineModel<number>({ required: true })
 
 const sliderValue = computed({
-  get: () => [Math.min(Math.max(model.value, props.min), props.max)],
-  set: (val: number[]) => {
-    model.value = val[0] ?? props.min
-  },
+  get: () => [Math.min(Math.max(model.value, min), max)],
+  set: (val: number[]) => (model.value = val[0] ?? min),
 })
 </script>
 
 <template>
-  <SliderRoot v-model="sliderValue" :min="min" :max="max" :step="step" class="slider-root">
+  <SliderRoot v-model="sliderValue" :min :max :step class="slider-root">
     <SliderTrack class="slider-track">
       <SliderRange class="slider-range" />
     </SliderTrack>
@@ -69,16 +63,11 @@ const sliderValue = computed({
   border: 2px solid var(--color-primary);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   transition:
-    transform 150ms,
+    scale 150ms,
     border-color 150ms;
 }
 
 .slider-thumb:hover {
-  transform: scale(1.1);
-}
-
-.slider-thumb:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 2px;
+  scale: 1.05;
 }
 </style>

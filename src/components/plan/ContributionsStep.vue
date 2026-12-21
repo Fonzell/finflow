@@ -9,8 +9,8 @@ import { useSavingsPlanStore } from '@/store.ts'
 defineExpose({ validate })
 
 const { plan } = storeToRefs(useSavingsPlanStore())
-const initialInputRef = useTemplateRef('initialInputRef')
-const monthlyInputRef = useTemplateRef('monthlyInputRef')
+const initialInputRef = useTemplateRef('initialInput')
+const monthlyInputRef = useTemplateRef('monthlyInput')
 const showErrors = ref(false)
 
 const sliderConfig = computed(() => {
@@ -66,7 +66,7 @@ function validate(): boolean {
     </label>
     <MoneyInput
       id="initial-amount"
-      ref="initialInputRef"
+      ref="initialInput"
       v-model="plan.initialAmount"
       :currency="plan.currency"
       :invalid="isInitialExceedsTarget"
@@ -78,7 +78,7 @@ function validate(): boolean {
     <label for="monthly-contribution">Ежемесячный взнос</label>
     <MoneyInput
       id="monthly-contribution"
-      ref="monthlyInputRef"
+      ref="monthlyInput"
       v-model="plan.monthlyContribution"
       :currency="plan.currency"
       :invalid="isMonthlyInvalid"
@@ -86,9 +86,7 @@ function validate(): boolean {
     <Slider
       class="slider"
       v-model="monthlySliderValue"
-      :min="sliderConfig.min"
-      :max="sliderConfig.max"
-      :step="sliderConfig.step"
+      v-bind="sliderConfig"
       aria-label="Ежемесячный взнос"
     />
     <ErrorText :message="monthlyErrorMessage" />

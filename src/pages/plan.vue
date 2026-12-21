@@ -70,13 +70,13 @@ function prevStep() {
 
     <footer>
       <button v-if="currentStep > 1" type="button" class="prev" @click="prevStep">
-        <ArrowLeft :size="16" />
+        <ArrowLeft :size="16" aria-hidden="true" />
         <span>Назад</span>
       </button>
 
       <button type="submit" class="next">
         <span>{{ currentStep === 3 ? 'Перейти к обзору' : 'Далее' }}</span>
-        <ArrowRight :size="16" />
+        <ArrowRight :size="16" aria-hidden="true" />
       </button>
     </footer>
   </form>
@@ -96,16 +96,11 @@ form {
   margin-inline: auto;
 }
 
-header {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .progress {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 8px;
 }
 
 .step-label {
@@ -173,7 +168,7 @@ button {
 .prev {
   background-color: transparent;
   color: var(--color-text-primary);
-  outline: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
 }
 
 .prev:hover {
@@ -188,6 +183,7 @@ button {
   margin-left: auto;
   background-color: var(--color-accent);
   color: #ffffff;
+  border: 1px solid var(--color-accent);
 }
 
 .next:hover {

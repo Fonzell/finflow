@@ -13,10 +13,9 @@ interface Metric {
   icon: LucideIcon
 }
 
-const props = defineProps<{ plan: SavedPlan }>()
+const { plan } = defineProps<{ plan: SavedPlan }>()
 
 const metrics = computed<Metric[]>(() => {
-  const { plan } = props
   const data = calculatePlan(plan)
 
   return [

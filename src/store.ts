@@ -52,14 +52,7 @@ const DEFAULT_PLANS: SavedPlan[] = [
     id: crypto.randomUUID(),
     goal: 'car',
     customGoalTitle: '',
-    targetAmount: 1_500_000,
-    currency: 'RUB',
-    initialAmount: 300_000,
-    monthlyContribution: 40_000,
-    yieldStrategy: 'balanced',
-    annualRate: 14,
-  },
-]
+      yieldStrategy: 'optimal',
 
 export const useSavingsPlanStore = defineStore('savings-plan', () => {
   const plan = useStorage<Plan>('savings-plan', DEFAULT_PLAN)

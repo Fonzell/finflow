@@ -18,9 +18,7 @@ const syncMetaThemeColor = () => {
 
 watch(mode, syncMetaThemeColor, { immediate: true, flush: 'post' })
 
-const toggleTheme = () => {
-  mode.value = mode.value === 'dark' ? 'light' : 'dark'
-}
+const toggleTheme = () => (mode.value = mode.value === 'dark' ? 'light' : 'dark')
 </script>
 
 <template>
@@ -79,9 +77,8 @@ header {
 }
 
 button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: 32px;
   height: 32px;
   border-radius: 8px;
@@ -120,11 +117,7 @@ nav a {
     color 150ms;
 }
 
-nav a:hover {
-  color: var(--color-text-primary);
-  background-color: var(--color-surface-elevated);
-}
-
+nav a:hover,
 nav a.router-link-exact-active {
   color: var(--color-text-primary);
   background-color: var(--color-surface-elevated);

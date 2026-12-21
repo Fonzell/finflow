@@ -17,7 +17,7 @@ const MAX_RATE = 50
 const STEP_RATE = 1
 
 const { plan } = storeToRefs(useSavingsPlanStore())
-const rateInputRef = useTemplateRef('rateInputRef')
+const rateInputRef = useTemplateRef('rateInput')
 const showErrors = ref(false)
 
 const yieldOptions = computed(() =>
@@ -86,7 +86,7 @@ function validate(): boolean {
       <div class="rate-input">
         <BaseInput
           id="annual-rate"
-          ref="rateInputRef"
+          ref="rateInput"
           v-model="rateInput"
           type="number"
           inputmode="decimal"

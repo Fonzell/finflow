@@ -7,13 +7,13 @@ defineOptions({ inheritAttrs: false })
 
 defineExpose({ focus: () => inputRef.value?.focus() })
 
-const props = defineProps<{
+const { invalid, currency } = defineProps<{
   invalid?: boolean
   currency?: Currency
 }>()
 
 const MAX_DIGITS = 12
-const inputRef = useTemplateRef('input-ref')
+const inputRef = useTemplateRef('input')
 const amount = defineModel<number | null>({ required: true })
 
 const formattedValue = computed(() => {
@@ -21,7 +21,7 @@ const formattedValue = computed(() => {
   return String(amount.value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 })
 
-const currencySymbol = computed(() => (props.currency ? CURRENCY_SYMBOLS[props.currency] : ''))
+const currencySymbol = computed(() => currency && CURRENCY_SYMBOLS[currency])
 
 function onInput(event: Event) {
   const inputEvent = event as InputEvent
@@ -70,14 +70,14 @@ function onInput(event: Event) {
 <template>
   <div class="money-input">
     <BaseInput
-      ref="input-ref"
+      ref="input"
       v-bind="$attrs"
       type="text"
       inputmode="numeric"
       autocomplete="off"
       :class="{ 'with-currency': Boolean(currencySymbol) }"
       :model-value="formattedValue"
-      :invalid="invalid"
+      :invalid
       @input="onInput"
     />
 
