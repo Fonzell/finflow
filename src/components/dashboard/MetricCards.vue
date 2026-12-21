@@ -42,7 +42,7 @@ const metrics = computed<Metric[]>(() => {
     },
     {
       label: 'Итоговый капитал',
-      badge: data.surplus > 0 ? `+${formatMoney(data.surplus, plan.currency)}` : '100%',
+      badge: data.surplus > 0 ? `+${formatMoney(data.surplus, plan.currency)}` : '—',
       value: formatMoney(data.finalBalance, plan.currency),
       hint: `Цель: ${formatMoney(plan.targetAmount, plan.currency)}`,
       icon: Wallet,

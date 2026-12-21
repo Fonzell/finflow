@@ -5,6 +5,7 @@ import MoneyInput from '@/components/ui/MoneyInput.vue'
 import Slider from '@/components/ui/Slider.vue'
 import ErrorText from '@/components/ui/ErrorText.vue'
 import { useSavingsPlanStore } from '@/store.ts'
+import { getContributionStep } from '@/utils/calculations'
 
 defineExpose({ validate })
 
@@ -15,8 +16,7 @@ const showErrors = ref(false)
 
 const sliderConfig = computed(() => {
   const max = Math.max(100, Math.round((plan.value.targetAmount ?? 0) * 0.5))
-  const step = Math.max(1, Math.round(max / 100))
-  return { min: 0, max, step }
+  return { min: 0, max, step: getContributionStep(max) }
 })
 
 const monthlySliderValue = computed({

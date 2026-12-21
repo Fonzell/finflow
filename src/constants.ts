@@ -43,3 +43,5 @@ export const YIELD_RATES = {
   USD: { none: 0, conservative: 3, optimal: 6, custom: null },
   EUR: { none: 0, conservative: 2, optimal: 5, custom: null },
 } as const satisfies Record<Currency, Record<YieldStrategy, number | null>>
+
+export const RATE_RANGE = { min: 0, max: 100, step: 1 }

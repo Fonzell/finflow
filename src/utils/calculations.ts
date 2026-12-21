@@ -4,11 +4,15 @@ import { formatDuration, formatDate } from '@/utils/format.ts'
 
 const MONTHS_IN_YEAR = 12
 const PERCENT_DIVISOR = 100
+const MIN_CONTRIBUTION_STEP = 10
+const MAX_CONTRIBUTION_STEP = 100_000
+const MAX_CHART_INTERVALS = 19
+
+export const MAX_MONTHS = 1200
 
 interface GrowthPoint {
   label: string
   contributed: number
-  profit: number
   total: number
 }
 
@@ -48,7 +52,7 @@ export function calculateMonthsToGoal(plan: Plan): number {
   let balance = initial
   let months = 0
 
-  while (balance < target) {
+  while (balance < target && months < MAX_MONTHS) {
     balance = balance * (1 + monthlyRate) + contribution
     months++
   }
@@ -56,17 +60,10 @@ export function calculateMonthsToGoal(plan: Plan): number {
   return months
 }
 
-function getStepMonths(totalMonths: number): number {
-  if (totalMonths <= 18) return 1
-  if (totalMonths <= 36) return 3
-  if (totalMonths <= 72) return 6
-  return MONTHS_IN_YEAR
-}
-
 function buildGrowthPoints(plan: SavedPlan, months: number): GrowthPoint[] {
   const initial = Math.round(plan.initialAmount)
   const monthlyRate = plan.annualRate / PERCENT_DIVISOR / MONTHS_IN_YEAR
-  const step = getStepMonths(months)
+  const intervals = Math.min(months, MAX_CHART_INTERVALS)
   const points: GrowthPoint[] = []
 
   let balance = initial
@@ -78,15 +75,11 @@ function buildGrowthPoints(plan: SavedPlan, months: number): GrowthPoint[] {
       contributed += plan.monthlyContribution
     }
 
-    if (month % step === 0 || month === months) {
-      const total = Math.round(balance)
-      const roundedContributed = Math.round(contributed)
-
+    if (month === Math.round((points.length * months) / intervals)) {
       points.push({
         label: formatDate(month, true),
-        contributed: roundedContributed,
-        profit: Math.max(0, total - roundedContributed),
-        total,
+        contributed: Math.round(contributed),
+        total: Math.round(balance),
       })
     }
   }
@@ -99,17 +92,17 @@ export function calculatePlan(plan: SavedPlan): PlanSummary {
   const months = calculateMonthsToGoal(plan)
 
   const points = buildGrowthPoints(plan, months)
-  const last = points.at(-1)!
+  const lastPoint = points.at(-1)!
 
-  const finalBalance = last.total
-  const totalContributed = last.contributed
-  const totalProfit = last.profit
+  const finalBalance = lastPoint.total
+  const totalContributed = lastPoint.contributed
+  const totalProfit = finalBalance - totalContributed
 
   const regularContributions = totalContributed - initial
 
   return {
     duration: formatDuration(months),
-    targetDate: formatDate(months),
+    targetDate: months >= MAX_MONTHS ? '—' : formatDate(months),
     totalContributed,
     contributedShare: ((totalContributed / finalBalance) * 100).toFixed(1),
     totalProfit,
@@ -119,8 +112,18 @@ export function calculatePlan(plan: SavedPlan): PlanSummary {
     points,
     capitalStructure: [
       { label: 'Ежемесячные взносы', value: regularContributions },
-      { label: 'Стартовый капитал', value: initial },
       { label: 'Доход от процентов', value: totalProfit },
+      { label: 'Стартовый капитал', value: initial },
     ],
   }
+}
+
+export function getContributionStep(max: number): number {
+  const step = max / 100
+  if (step <= MIN_CONTRIBUTION_STEP) return MIN_CONTRIBUTION_STEP
+
+  const placeValue = 10 ** Math.floor(Math.log10(step))
+  const roundedStep = step / placeValue <= 2 ? placeValue : placeValue * 5
+
+  return Math.min(roundedStep, MAX_CONTRIBUTION_STEP)
 }

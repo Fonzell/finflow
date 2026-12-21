@@ -5,16 +5,12 @@ import RadioCards from '@/components/ui/RadioCards.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
 import Slider from '@/components/ui/Slider.vue'
 import { useSavingsPlanStore } from '@/store.ts'
-import { YIELD_OPTIONS, YIELD_RATES, type YieldStrategy } from '@/constants.ts'
+import { RATE_RANGE, YIELD_OPTIONS, YIELD_RATES, type YieldStrategy } from '@/constants.ts'
 import { formatMoney, getGoalTitle } from '@/utils/format'
 import ErrorText from '@/components/ui/ErrorText.vue'
-import { findYieldStrategy } from '@/utils/calculations'
+import { calculateMonthsToGoal, findYieldStrategy, MAX_MONTHS } from '@/utils/calculations'
 
 defineExpose({ validate })
-
-const MIN_RATE = 0
-const MAX_RATE = 50
-const STEP_RATE = 1
 
 const { plan } = storeToRefs(useSavingsPlanStore())
 const rateInputRef = useTemplateRef('rateInput')
@@ -51,9 +47,15 @@ const rateSlider = computed({
 })
 
 const rateErrorMessage = computed(() => {
-  return plan.value.annualRate !== null && plan.value.annualRate < 0
-    ? 'Доходность не может быть отрицательной'
-    : ''
+  if (plan.value.annualRate === null) return ''
+  if (plan.value.annualRate < RATE_RANGE.min) return 'Доходность не может быть отрицательной'
+  if (plan.value.annualRate > RATE_RANGE.max)
+    return `Доходность не должна превышать ${RATE_RANGE.max}%`
+
+  if (showErrors.value && calculateMonthsToGoal(plan.value) >= MAX_MONTHS)
+    return 'Срок превышает 100 лет — увеличьте взнос или доходность'
+
+  return ''
 })
 
 const isRateInvalid = computed(
@@ -90,21 +92,14 @@ function validate(): boolean {
           v-model="rateInput"
           type="number"
           inputmode="decimal"
-          min="0"
+          v-bind="RATE_RANGE"
           step="any"
           :invalid="isRateInvalid"
         />
         <span class="suffix" aria-hidden="true">%</span>
       </div>
 
-      <Slider
-        v-model="rateSlider"
-        :min="MIN_RATE"
-        :max="MAX_RATE"
-        :step="STEP_RATE"
-        aria-label="Ожидаемая доходность"
-      />
-
+      <Slider v-model="rateSlider" v-bind="RATE_RANGE" aria-label="Ожидаемая доходность" />
       <ErrorText :message="rateErrorMessage" />
     </div>
   </div>
