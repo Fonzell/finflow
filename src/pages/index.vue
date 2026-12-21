@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
-import { Target } from '@lucide/vue'
+import { RotateCcw, Target } from '@lucide/vue'
 import PlanChips from '@/components/dashboard/PlanChips.vue'
 import { useSavingsPlanStore, type SavedPlan } from '@/store.ts'
 import EmptyState from '@/components/ui/EmptyState.vue'
@@ -13,7 +13,7 @@ import PlanSimulator from '@/components/dashboard/PlanSimulator.vue'
 
 const store = useSavingsPlanStore()
 const { plans } = storeToRefs(store)
-const { removePlan } = store
+const { removePlan, restoreDefaultPlans } = store
 
 const selectedPlanId = ref(plans.value[0]?.id ?? '')
 
@@ -28,6 +28,11 @@ watch(activePlan, (plan) => (simulatedPlan.value = plan ? { ...plan } : undefine
 function handlePlanRemove(id: string) {
   removePlan(id)
   if (selectedPlanId.value === id) selectedPlanId.value = plans.value[0]?.id ?? ''
+}
+
+function handleRestoreDefaults() {
+  restoreDefaultPlans()
+  selectedPlanId.value = plans.value[0]?.id ?? ''
 }
 </script>
 
@@ -51,7 +56,12 @@ function handlePlanRemove(id: string) {
     description="Создайте первую цель, чтобы увидеть прогноз накоплений и графики."
     action-label="Создать план"
     action-to="/plan"
-  />
+  >
+    <button type="button" class="btn-restore" @click="handleRestoreDefaults">
+      <RotateCcw :size="16" aria-hidden="true" />
+      <span>Загрузить примеры</span>
+    </button>
+  </EmptyState>
 </template>
 
 <style scoped>
@@ -74,6 +84,27 @@ function handlePlanRemove(id: string) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+.btn-restore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  transition: background-color 150ms;
+}
+
+.btn-restore:hover {
+  background-color: var(--color-btn-secondary-hover);
+}
+
+.btn-restore:active {
+  background-color: var(--color-btn-secondary-active);
 }
 
 @media (max-width: 1100px) {

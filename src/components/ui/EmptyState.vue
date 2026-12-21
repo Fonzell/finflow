@@ -20,10 +20,14 @@ defineProps<{
     <h1>{{ title }}</h1>
     <p>{{ description }}</p>
 
-    <RouterLink :to="actionTo">
-      <span>{{ actionLabel }}</span>
-      <ArrowRight :size="16" aria-hidden="true" />
-    </RouterLink>
+    <div class="actions">
+      <RouterLink :to="actionTo">
+        <span>{{ actionLabel }}</span>
+        <ArrowRight :size="16" aria-hidden="true" />
+      </RouterLink>
+
+      <slot />
+    </div>
   </section>
 </template>
 
@@ -34,6 +38,14 @@ section {
   align-items: center;
   text-align: center;
   margin: auto;
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .icon {
@@ -53,11 +65,11 @@ p {
 }
 
 a {
-  margin-top: 30px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
+  border: 1px solid transparent;
   border-radius: 8px;
   background-color: var(--color-primary);
   color: #ffffff;

@@ -7,10 +7,8 @@ export interface Plan {
   customGoalTitle: string
   targetAmount: number | null
   currency: Currency
-
   initialAmount: number | null
   monthlyContribution: number | null
-
   yieldStrategy: YieldStrategy
   annualRate: number | null
 }
@@ -28,38 +26,53 @@ const DEFAULT_PLAN: Plan = {
   customGoalTitle: '',
   targetAmount: null,
   currency: 'RUB',
-
   initialAmount: null,
   monthlyContribution: null,
-
   yieldStrategy: 'none',
   annualRate: 0,
 }
 
-const DEFAULT_PLANS: SavedPlan[] = [
-  {
-    id: crypto.randomUUID(),
-    goal: 'savings',
-    customGoalTitle: '',
-    targetAmount: 300_000,
-    currency: 'RUB',
-    initialAmount: 50_000,
-    monthlyContribution: 15_000,
-    yieldStrategy: 'conservative',
-    annualRate: 8,
-  },
-  {
-    id: crypto.randomUUID(),
-    goal: 'car',
-    customGoalTitle: '',
+function createDefaultPlans(): SavedPlan[] {
+  return [
+    {
+      id: crypto.randomUUID(),
+      goal: 'savings',
+      customGoalTitle: '',
+      targetAmount: 300_000,
+      currency: 'RUB',
+      initialAmount: 50_000,
+      monthlyContribution: 15_000,
+      yieldStrategy: 'conservative',
+      annualRate: 8,
+    },
+    {
+      id: crypto.randomUUID(),
+      goal: 'travel',
+      customGoalTitle: '',
+      targetAmount: 4_500,
+      currency: 'EUR',
+      initialAmount: 800,
+      monthlyContribution: 150,
       yieldStrategy: 'optimal',
+      annualRate: 5,
+    },
+    {
+      id: crypto.randomUUID(),
+      goal: 'car',
+      customGoalTitle: '',
+      targetAmount: 25_000,
+      currency: 'USD',
+      initialAmount: 4_000,
+      monthlyContribution: 300,
+      yieldStrategy: 'optimal',
+      annualRate: 6,
+    },
+  ]
+}
 
 export const useSavingsPlanStore = defineStore('savings-plan', () => {
   const plan = useStorage<Plan>('savings-plan', DEFAULT_PLAN)
-  const plans = useStorage<SavedPlan[]>('savings-plans', DEFAULT_PLANS)
-
-  //Удалить
-  plans.value = structuredClone(DEFAULT_PLANS)
+  const plans = useStorage<SavedPlan[]>('savings-plans', createDefaultPlans())
 
   if (plan.value.targetAmount === 0) {
     plan.value.targetAmount = null
@@ -85,10 +98,15 @@ export const useSavingsPlanStore = defineStore('savings-plan', () => {
     plans.value = plans.value.filter((item) => item.id !== id)
   }
 
+  function restoreDefaultPlans() {
+    plans.value = createDefaultPlans()
+  }
+
   return {
     plan,
     plans,
     savePlan,
     removePlan,
+    restoreDefaultPlans,
   }
 })
