@@ -53,3 +53,7 @@ export function formatDate(months: number, short = false): string {
 export function getGoalTitle(plan: Plan): string {
   return plan.goal === 'custom' ? plan.customGoalTitle : GOAL_MAP[plan.goal].label
 }
+
+export function getColor(name: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+}

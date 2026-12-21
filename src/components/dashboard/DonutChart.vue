@@ -1,22 +1,24 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Chart } from 'frappe-charts'
 import type { SavedPlan } from '@/store.ts'
 import { calculatePlan } from '@/utils/calculations'
-import { formatMoney } from '@/utils/format'
+import { formatMoney, getColor } from '@/utils/format'
+import { watchThrottled } from '@vueuse/core'
 
-const SEGMENT_COLORS = ['--color-primary', '--color-accent', '--color-success'] as const
+const CHART_COLORS = ['--color-primary', '--color-success', '--color-accent'] as const
 
-const props = defineProps<{ plan: SavedPlan }>()
+const { plan } = defineProps<{ plan: SavedPlan }>()
 
 const chartRef = ref<HTMLElement>()
 let chart: Chart | null = null
 
-const structure = computed(() => calculatePlan(props.plan).capitalStructure)
+const structure = computed(() => calculatePlan(plan).capitalStructure)
 
-function getColor(name: string) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-}
+const chartData = computed(() => ({
+  labels: structure.value.map((item) => item.label),
+  datasets: [{ values: structure.value.map((item) => item.value) }],
+}))
 
 function renderChart() {
   if (!chartRef.value) return
@@ -26,28 +28,26 @@ function renderChart() {
 
   chart = new Chart(chartRef.value, {
     type: 'donut',
+    disableEntryAnimation: true,
     height: 320,
-    colors: SEGMENT_COLORS.map(getColor),
-    data: {
-      labels: structure.value.map((item) => item.label),
-      datasets: [{ values: structure.value.map((item) => item.value) }],
-    },
+    colors: CHART_COLORS.map(getColor),
+    data: chartData.value,
     strokeWidth: 20,
     tooltipOptions: {
-      formatTooltipY: (value: number) => formatMoney(value, props.plan.currency),
+      formatTooltipY: (value: number) => formatMoney(value, plan.currency, true),
     },
   })
 }
 
 onMounted(renderChart)
-watch(() => props.plan, renderChart)
+watchThrottled(chartData, (data) => chart?.update(data), { throttle: 300 })
 onBeforeUnmount(() => chart?.destroy())
 </script>
 
 <template>
-  <section aria-label="Структура капитала">
-    <div class="header">
-      <h2 class="title">Структура капитала</h2>
+  <section aria-labelledby="donut-chart-title">
+    <div>
+      <h2 id="donut-chart-title" class="title">Структура капитала</h2>
       <p class="subtitle">Соотношение собственных средств и процентов</p>
     </div>
 
@@ -59,7 +59,7 @@ onBeforeUnmount(() => chart?.destroy())
 
 <style scoped>
 section {
-  padding: 16px 16px 24px;
+  padding: 16px;
   border: 1px solid var(--color-border);
   border-radius: 16px;
   background-color: var(--color-surface);
@@ -68,13 +68,12 @@ section {
 .title {
   font-size: var(--text-l);
   font-weight: 600;
-  margin-bottom: 4px;
 }
 
 .subtitle {
   color: var(--color-text-secondary);
   font-size: var(--text-xs);
-  margin-bottom: 16px;
+  margin-block: 4px 16px;
 }
 
 .chart-container {

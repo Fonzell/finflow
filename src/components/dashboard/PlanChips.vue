@@ -15,10 +15,18 @@ function selectPlan(id: string, event: MouseEvent) {
   const chip = (event.currentTarget as HTMLElement).closest('.chip')
   chip?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
 }
+
+function onWheel(event: WheelEvent) {
+  const container = event.currentTarget as HTMLElement
+  if (container.scrollWidth <= container.clientWidth) return
+
+  event.preventDefault()
+  container.scrollLeft += event.deltaY
+}
 </script>
 
 <template>
-  <div class="chips">
+  <div class="chips" role="region" aria-label="Сохранённые планы" @wheel="onWheel">
     <div
       v-for="item in plans"
       :key="item.id"
@@ -56,11 +64,13 @@ function selectPlan(id: string, event: MouseEvent) {
   margin-inline: auto;
   padding: 4px;
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
 
-.chips::-webkit-scrollbar {
-  display: none;
+.chips:hover {
+  scrollbar-color: var(--color-border) transparent;
 }
 
 .chip {
@@ -129,5 +139,11 @@ function selectPlan(id: string, event: MouseEvent) {
 .btn-remove:hover {
   background-color: color-mix(in srgb, var(--color-error), var(--color-background) 20%);
   color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .chips {
+    scrollbar-width: none;
+  }
 }
 </style>
