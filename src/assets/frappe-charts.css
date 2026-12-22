@@ -11,11 +11,16 @@
   --charts-tooltip-label: var(--color-text-secondary);
   --charts-tooltip-value: var(--color-text-primary);
   --charts-dataset-circle-stroke: var(--color-surface);
+  --charts-hover-band: var(--color-border);
   --charts-axis-line-color: color-mix(
     in srgb,
     var(--color-border),
     var(--color-text-secondary) 10%
   );
+}
+
+[data-theme='dark'] .chart-container .bar-chart {
+  --charts-hover-band: color-mix(in srgb, var(--color-border), var(--color-background) 50%);
 }
 
 .chart-container .y-markers line.dashed {

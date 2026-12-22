@@ -63,7 +63,7 @@ export function calculateMonthsToGoal(plan: Plan): number {
 function buildGrowthPoints(plan: SavedPlan, months: number): GrowthPoint[] {
   const initial = Math.round(plan.initialAmount)
   const monthlyRate = plan.annualRate / PERCENT_DIVISOR / MONTHS_IN_YEAR
-  const intervals = Math.min(months, MAX_CHART_INTERVALS)
+  const interval = Math.max(1, Math.ceil(months / MAX_CHART_INTERVALS))
   const points: GrowthPoint[] = []
 
   let balance = initial
@@ -75,7 +75,7 @@ function buildGrowthPoints(plan: SavedPlan, months: number): GrowthPoint[] {
       contributed += plan.monthlyContribution
     }
 
-    if (month === Math.round((points.length * months) / intervals)) {
+    if (month % interval === 0 || month === months) {
       points.push({
         label: formatDate(month, true),
         contributed: Math.round(contributed),
