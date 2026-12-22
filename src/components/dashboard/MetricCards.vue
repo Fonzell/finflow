@@ -18,7 +18,7 @@ const { plan } = defineProps<{ plan: SavedPlan }>()
 const metrics = computed<Metric[]>(() => {
   const data = calculatePlan(plan)
 
-  let finalBadge = `+${formatMoney(data.surplus, plan.currency)}`
+  let finalBadge = `+${formatMoney(data.surplus, plan.currency, true)}`
   if (!data.surplus) finalBadge = data.finalBalance >= plan.targetAmount ? '100%' : '—'
 
   return [
@@ -26,28 +26,28 @@ const metrics = computed<Metric[]>(() => {
       label: 'Срок цели',
       badge: data.targetDate,
       value: data.duration,
-      hint: `При взносе ${formatMoney(plan.monthlyContribution, plan.currency)}/мес.`,
+      hint: `При взносе ${formatMoney(plan.monthlyContribution, plan.currency, true)}/мес.`,
       icon: Calendar,
     },
     {
       label: 'Собственные взносы',
       badge: `${data.contributedShare}%`,
-      value: formatMoney(data.totalContributed, plan.currency),
+      value: formatMoney(data.totalContributed, plan.currency, true),
       hint: 'Стартовый капитал и пополнения',
       icon: PiggyBank,
     },
     {
       label: 'Доход',
-      badge: `+${formatMoney(data.avgMonthlyProfit, plan.currency)}/мес.`,
-      value: `+${formatMoney(data.totalProfit, plan.currency)}`,
+      badge: `+${formatMoney(data.avgMonthlyProfit, plan.currency, true)}/мес.`,
+      value: `+${formatMoney(data.totalProfit, plan.currency, true)}`,
       hint: 'Прирост к собственным взносам',
       icon: TrendingUp,
     },
     {
       label: 'Итоговый капитал',
       badge: finalBadge,
-      value: formatMoney(data.finalBalance, plan.currency),
-      hint: `Цель: ${formatMoney(plan.targetAmount, plan.currency)}`,
+      value: formatMoney(data.finalBalance, plan.currency, true),
+      hint: `Цель: ${formatMoney(plan.targetAmount, plan.currency, true)}`,
       icon: Wallet,
     },
   ]
@@ -87,6 +87,7 @@ const metrics = computed<Metric[]>(() => {
   border: 1px solid var(--color-border);
   border-radius: 16px;
   background-color: var(--color-surface);
+  font-variant-numeric: tabular-nums;
 }
 
 .header {
@@ -131,7 +132,6 @@ const metrics = computed<Metric[]>(() => {
   font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.2;
-  font-variant-numeric: tabular-nums;
 }
 
 .hint {

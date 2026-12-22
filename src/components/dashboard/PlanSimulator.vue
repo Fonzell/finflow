@@ -51,7 +51,7 @@ const reset = () => (simulatedPlan.value = { ...plan })
             class="delta"
             :class="{ positive: contributionDelta > 0 }"
           >
-            {{ signed(contributionDelta, formatMoney(contributionDelta, plan.currency)) }}
+            {{ signed(contributionDelta, formatMoney(contributionDelta, plan.currency, true)) }}
           </span>
           <span class="value">{{
             formatMoney(simulatedPlan.monthlyContribution, plan.currency)
