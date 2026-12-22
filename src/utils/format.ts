@@ -8,7 +8,7 @@ const COMPACT_MONEY_THRESHOLD = 10_000_000
 
 const compactMoneyFormatter = new Intl.NumberFormat('ru-RU', {
   notation: 'compact',
-  maximumFractionDigits: 1,
+  maximumFractionDigits: 2,
 })
 
 const yearPluralRules = new Intl.PluralRules('ru-RU')
