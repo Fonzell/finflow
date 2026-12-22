@@ -72,15 +72,10 @@ function createDefaultPlans(): SavedPlan[] {
 
 export const useSavingsPlanStore = defineStore('savings-plan', () => {
   const plan = useStorage<Plan>('savings-plan', DEFAULT_PLAN)
-  const plans = useStorage<SavedPlan[]>('savings-plans', createDefaultPlans())
+  const plans = useStorage<SavedPlan[]>('savings-plans', createDefaultPlans)
 
-  if (plan.value.targetAmount === 0) {
-    plan.value.targetAmount = null
-  }
-
-  if (plan.value.monthlyContribution === 0) {
-    plan.value.monthlyContribution = null
-  }
+  if (plan.value.targetAmount === 0) plan.value.targetAmount = null
+  if (plan.value.monthlyContribution === 0) plan.value.monthlyContribution = null
 
   function savePlan() {
     plans.value.push({

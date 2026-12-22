@@ -25,9 +25,7 @@ const isModified = computed(() => contributionDelta.value !== 0 || rateDelta.val
 
 const signed = (value: number, text: string) => (value > 0 ? `+${text}` : text)
 
-function reset() {
-  simulatedPlan.value = { ...plan }
-}
+const reset = () => (simulatedPlan.value = { ...plan })
 </script>
 
 <template>

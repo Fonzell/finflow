@@ -35,7 +35,7 @@ export function formatDuration(months: number): string {
   const restMonths = months % MONTHS_IN_YEAR
   const parts: string[] = []
 
-  if (years > 0) parts.push(`${years} ${YEAR_FORMS[yearPluralRules.select(years)] ?? 'лет'}`)
+  if (years > 0) parts.push(`${years} ${YEAR_FORMS[yearPluralRules.select(years)]}`)
   if (restMonths > 0) parts.push(`${restMonths} мес.`)
 
   return parts.join(' ')
