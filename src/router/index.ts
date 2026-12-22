@@ -6,8 +6,10 @@ const router = createRouter({
   routes,
 })
 
-if (import.meta.hot) {
-  handleHotUpdate(router)
-}
+router.afterEach(
+  (to) => (document.title = to.meta.title ? `${to.meta.title} - FinFlow` : 'FinFlow'),
+)
+
+if (import.meta.hot) handleHotUpdate(router)
 
 export default router

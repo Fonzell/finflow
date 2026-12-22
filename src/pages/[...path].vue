@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { SearchX } from '@lucide/vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+
+definePage({ meta: { title: 'Страница не найдена' } })
 </script>
 
 <template>

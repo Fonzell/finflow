@@ -10,6 +10,8 @@ import YieldStep from '@/components/plan/YieldStep.vue'
 import { calculateMonthsToGoal } from '@/utils/calculations'
 import { formatDuration } from '@/utils/format'
 
+definePage({ meta: { title: 'Новый план' } })
+
 const store = useSavingsPlanStore()
 const { plan } = storeToRefs(store)
 const { savePlan } = store

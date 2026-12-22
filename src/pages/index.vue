@@ -11,6 +11,8 @@ import DonutChart from '@/components/dashboard/DonutChart.vue'
 import PlanParams from '@/components/dashboard/PlanParams.vue'
 import PlanSimulator from '@/components/dashboard/PlanSimulator.vue'
 
+definePage({ meta: { title: 'Обзор накоплений' } })
+
 const store = useSavingsPlanStore()
 const { plans } = storeToRefs(store)
 const { removePlan, restoreDefaultPlans } = store
