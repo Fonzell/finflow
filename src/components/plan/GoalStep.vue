@@ -70,6 +70,7 @@ function onCurrencyChange(currency: Currency) {
       ref="customTitleInput"
       v-model="plan.customGoalTitle"
       :invalid="isCustomTitleInvalid"
+      maxlength="40"
     />
   </div>
 
