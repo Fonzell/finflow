@@ -18,6 +18,9 @@ const { plan } = defineProps<{ plan: SavedPlan }>()
 const metrics = computed<Metric[]>(() => {
   const data = calculatePlan(plan)
 
+  let finalBadge = `+${formatMoney(data.surplus, plan.currency)}`
+  if (!data.surplus) finalBadge = data.finalBalance >= plan.targetAmount ? '100%' : '—'
+
   return [
     {
       label: 'Срок цели',
@@ -42,7 +45,7 @@ const metrics = computed<Metric[]>(() => {
     },
     {
       label: 'Итоговый капитал',
-      badge: data.surplus > 0 ? `+${formatMoney(data.surplus, plan.currency)}` : '—',
+      badge: finalBadge,
       value: formatMoney(data.finalBalance, plan.currency),
       hint: `Цель: ${formatMoney(plan.targetAmount, plan.currency)}`,
       icon: Wallet,

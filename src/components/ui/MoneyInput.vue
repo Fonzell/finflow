@@ -44,12 +44,10 @@ function onInput(event: Event) {
     }
   }
 
-  if (/[1-9]/.test(nextDigits)) {
-    const leadingZeros = nextDigits.match(/^0+/)?.[0].length ?? 0
-    if (leadingZeros > 0) {
-      nextDigits = nextDigits.slice(leadingZeros)
-      digitsBefore = Math.max(0, digitsBefore - leadingZeros)
-    }
+  if (/^0\d/.test(nextDigits)) {
+    const trimmed = nextDigits.replace(/^0+/, '') || '0'
+    digitsBefore = Math.max(0, digitsBefore - (nextDigits.length - trimmed.length))
+    nextDigits = trimmed
   }
 
   amount.value = nextDigits ? Number(nextDigits) : null
