@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Chart } from 'frappe-charts'
 import type { SavedPlan } from '@/store.ts'
 import { calculatePlan } from '@/utils/calculations'
 import { formatMoney, getColor } from '@/utils/format'
-import { watchThrottled } from '@vueuse/core'
+import { useColorMode, watchThrottled } from '@vueuse/core'
 
 const CHART_COLORS = ['--color-primary', '--color-success', '--color-accent'] as const
+
+const mode = useColorMode({ storageKey: 'theme' })
 
 const { plan } = defineProps<{ plan: SavedPlan }>()
 
@@ -41,6 +43,7 @@ function renderChart() {
 }
 
 onMounted(renderChart)
+watch(mode, renderChart, { flush: 'post' })
 watchThrottled(chartData, (data) => chart?.update(data), { throttle: 300 })
 onBeforeUnmount(() => chart?.destroy())
 </script>
