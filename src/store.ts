@@ -73,28 +73,33 @@ function createDefaultPlans(): SavedPlan[] {
 export const useSavingsPlanStore = defineStore('savings-plan', () => {
   const plan = useStorage<Plan>('savings-plan', DEFAULT_PLAN)
   const plans = useStorage<SavedPlan[]>('savings-plans', createDefaultPlans)
+  const selectedPlanId = useStorage('selected-plan-id', plans.value[0]?.id)
 
   if (plan.value.targetAmount === 0) plan.value.targetAmount = null
   if (plan.value.monthlyContribution === 0) plan.value.monthlyContribution = null
 
   function savePlan() {
+    const id = crypto.randomUUID()
     plans.value.push({
       ...plan.value,
-      id: crypto.randomUUID(),
+      id,
       targetAmount: plan.value.targetAmount!,
       initialAmount: plan.value.initialAmount ?? 0,
       monthlyContribution: plan.value.monthlyContribution!,
       annualRate: plan.value.annualRate!,
     })
+    selectedPlanId.value = id
     plan.value = { ...DEFAULT_PLAN }
   }
 
   function removePlan(id: string) {
     plans.value = plans.value.filter((item) => item.id !== id)
+    if (selectedPlanId.value === id) selectedPlanId.value = plans.value[0]?.id
   }
 
   function restoreDefaultPlans() {
     plans.value = createDefaultPlans()
+    selectedPlanId.value = plans.value[0]?.id
   }
 
   return {
@@ -103,5 +108,6 @@ export const useSavingsPlanStore = defineStore('savings-plan', () => {
     savePlan,
     removePlan,
     restoreDefaultPlans,
+    selectedPlanId,
   }
 })

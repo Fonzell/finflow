@@ -14,40 +14,28 @@ import PlanSimulator from '@/components/dashboard/PlanSimulator.vue'
 definePage({ meta: { title: 'Обзор накоплений' } })
 
 const store = useSavingsPlanStore()
-const { plans } = storeToRefs(store)
+const { plans, selectedPlanId } = storeToRefs(store)
 const { removePlan, restoreDefaultPlans } = store
 
-const selectedPlanId = ref(plans.value[0]?.id ?? '')
-
-const activePlan = computed(() => plans.value.find((item) => item.id === selectedPlanId.value))
+const selectedPlan = computed(() => plans.value.find((item) => item.id === selectedPlanId.value))
 
 const simulatedPlan = ref<SavedPlan>()
 
-watch(activePlan, (plan) => (simulatedPlan.value = plan ? { ...plan } : undefined), {
+watch(selectedPlan, (plan) => (simulatedPlan.value = plan ? { ...plan } : undefined), {
   immediate: true,
 })
-
-function handlePlanRemove(id: string) {
-  removePlan(id)
-  if (selectedPlanId.value === id) selectedPlanId.value = plans.value[0]?.id ?? ''
-}
-
-function handleRestoreDefaults() {
-  restoreDefaultPlans()
-  selectedPlanId.value = plans.value[0]?.id ?? ''
-}
 </script>
 
 <template>
-  <div v-if="simulatedPlan && activePlan" class="dashboard">
+  <div v-if="simulatedPlan && selectedPlan" class="dashboard">
     <h1 class="sr-only">Обзор накоплений</h1>
-    <PlanChips v-model="selectedPlanId" :plans @remove="handlePlanRemove" />
+    <PlanChips v-model="selectedPlanId" :plans @remove="removePlan" />
     <MetricCards :plan="simulatedPlan" />
     <GrowthChart :plan="simulatedPlan" />
     <div class="details">
       <DonutChart :plan="simulatedPlan" />
-      <PlanParams :plan="activePlan" />
-      <PlanSimulator v-model="simulatedPlan" :plan="activePlan" />
+      <PlanParams :plan="selectedPlan" />
+      <PlanSimulator v-model="simulatedPlan" :plan="selectedPlan" />
     </div>
   </div>
 
@@ -59,7 +47,7 @@ function handleRestoreDefaults() {
     action-label="Создать план"
     action-to="/plan"
   >
-    <button type="button" class="btn-restore" @click="handleRestoreDefaults">
+    <button type="button" class="btn-restore" @click="restoreDefaultPlans">
       <RotateCcw :size="16" aria-hidden="true" />
       <span>Загрузить примеры</span>
     </button>

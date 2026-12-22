@@ -3,18 +3,15 @@ import { X } from '@lucide/vue'
 import type { SavedPlan } from '@/store.ts'
 import { GOAL_MAP } from '@/constants.ts'
 import { formatMoney, getGoalTitle } from '@/utils/format'
+import { onMounted, useTemplateRef } from 'vue'
 
-defineProps<{ plans: SavedPlan[] }>()
+const { plans } = defineProps<{ plans: SavedPlan[] }>()
 
 const emit = defineEmits<{ remove: [id: string] }>()
 
-const selectedId = defineModel<string>({ required: true })
+const selectedId = defineModel<string | undefined>({ required: true })
 
-function selectPlan(id: string, event: MouseEvent) {
-  selectedId.value = id
-  const chip = (event.currentTarget as HTMLElement).closest('.chip')
-  chip?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
-}
+const chipRefs = useTemplateRef<HTMLElement[]>('chips')
 
 function onWheel(event: WheelEvent) {
   const container = event.currentTarget as HTMLElement
@@ -23,6 +20,18 @@ function onWheel(event: WheelEvent) {
   event.preventDefault()
   container.scrollLeft += event.deltaY
 }
+
+function selectPlan(id: string) {
+  selectedId.value = id
+  scrollToChip(id)
+}
+
+function scrollToChip(id: string | undefined, behavior: ScrollBehavior = 'smooth') {
+  const index = plans.findIndex((plan) => plan.id === id)
+  chipRefs.value?.[index]?.scrollIntoView({ behavior, block: 'nearest', inline: 'center' })
+}
+
+onMounted(() => scrollToChip(selectedId.value, 'instant'))
 </script>
 
 <template>
@@ -30,6 +39,7 @@ function onWheel(event: WheelEvent) {
     <div
       v-for="item in plans"
       :key="item.id"
+      ref="chips"
       class="chip"
       :class="{ active: item.id === selectedId }"
     >
@@ -37,7 +47,7 @@ function onWheel(event: WheelEvent) {
         type="button"
         class="btn-action"
         :aria-pressed="item.id === selectedId"
-        @click="selectPlan(item.id, $event)"
+        @click="selectPlan(item.id)"
       >
         <component :is="GOAL_MAP[item.goal].icon" :size="15" class="icon" aria-hidden="true" />
         <span class="title">{{ getGoalTitle(item) }}</span>
