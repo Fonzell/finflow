@@ -28,6 +28,7 @@ function renderChart() {
 
   chart = new Chart(chartRef.value, {
     type: 'donut',
+    animate: false,
     disableEntryAnimation: true,
     height: 320,
     colors: CHART_COLORS.map(getColor),
