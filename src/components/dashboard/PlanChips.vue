@@ -86,7 +86,6 @@ onMounted(() => scrollToChip(selectedId.value, 'instant'))
 .chip {
   display: flex;
   align-items: center;
-  flex-shrink: 0;
   border-radius: 9999px;
   transition:
     background-color 150ms,
@@ -123,6 +122,7 @@ onMounted(() => scrollToChip(selectedId.value, 'instant'))
 
 .icon {
   color: var(--color-text-primary);
+  flex-shrink: 0;
 }
 
 .title {

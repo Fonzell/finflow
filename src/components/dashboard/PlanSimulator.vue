@@ -31,15 +31,14 @@ const reset = () => (simulatedPlan.value = { ...plan })
 <template>
   <section aria-labelledby="plan-simulator-title">
     <div class="header">
-      <div>
+      <div class="title-container">
         <h2 id="plan-simulator-title" class="title">Моделирование</h2>
-        <p class="subtitle">Проверьте, как изменится срок цели</p>
+        <button v-if="isModified" type="button" class="reset" @click="reset">
+          <RotateCcw :size="14" aria-hidden="true" />
+          <span>Сброс</span>
+        </button>
       </div>
-
-      <button v-if="isModified" type="button" class="reset" @click="reset">
-        <RotateCcw :size="14" aria-hidden="true" />
-        <span>Сбросить</span>
-      </button>
+      <p class="subtitle">Проверьте, как изменится срок цели</p>
     </div>
 
     <div class="controls">
@@ -90,11 +89,12 @@ section {
   background-color: var(--color-surface);
 }
 
-.header {
+.title-container {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 30px;
 }
 
 .title {

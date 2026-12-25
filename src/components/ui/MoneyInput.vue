@@ -106,7 +106,6 @@ function onInput(event: Event) {
   font: inherit;
   pointer-events: none;
   user-select: none;
-  overflow: hidden;
   white-space: pre;
 }
 

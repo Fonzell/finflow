@@ -93,6 +93,7 @@ html {
 }
 
 body {
+  background-color: var(--color-background);
   background-image: linear-gradient(
     to top,
     var(--color-background-glow) -40%,

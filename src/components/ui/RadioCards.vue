@@ -73,9 +73,9 @@ const model = defineModel<Type>({ required: true })
   align-self: end;
 }
 
-@media (max-width: 480px) {
-  .label {
-    font-size: var(--text-s);
+@media (max-width: 550px) {
+  .cards {
+    grid-template-columns: 1fr;
   }
 }
 </style>

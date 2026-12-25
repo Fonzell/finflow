@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useColorMode } from '@vueuse/core'
 import { Sun, Moon, Target, ChartNoAxesColumn } from '@lucide/vue'
-import { watch } from 'vue'
+import { nextTick, watch } from 'vue'
+import { getColor } from '@/utils/format'
 
 const mode = useColorMode({
   attribute: 'data-theme',
@@ -9,11 +10,10 @@ const mode = useColorMode({
   storageKey: 'theme',
 })
 
-const syncMetaThemeColor = () => {
-  const bgColor = getComputedStyle(document.documentElement)
-    .getPropertyValue('--color-background')
-    .trim()
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bgColor)
+const syncMetaThemeColor = async () => {
+  await nextTick()
+  const color = getColor('--color-surface')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
 }
 
 watch(mode, syncMetaThemeColor, { immediate: true, flush: 'post' })
@@ -24,7 +24,7 @@ const toggleTheme = () => (mode.value = mode.value === 'dark' ? 'light' : 'dark'
 <template>
   <header>
     <div class="container">
-      <RouterLink to="/" class="brand">
+      <RouterLink to="/" class="brand" aria-label="FinFlow">
         <img src="/favicon.svg?url" alt="" width="22" height="22" />
         <span>FinFlow</span>
       </RouterLink>
@@ -129,8 +129,8 @@ nav a.router-link-exact-active {
     gap: 8px;
   }
 
-  .brand {
-    font-size: var(--text-s);
+  .brand span {
+    display: none;
   }
 
   nav a {
