@@ -23,25 +23,43 @@ const formattedValue = computed(() => {
 
 const currencySymbol = computed(() => currency && CURRENCY_SYMBOLS[currency])
 
+function setCursorByDigitIndex(input: HTMLInputElement, targetDigits: number) {
+  for (let pos = 0, count = 0; pos <= input.value.length; pos++) {
+    if (count === targetDigits) return input.setSelectionRange(pos, pos)
+    if (/\d/.test(input.value[pos]!)) count++
+  }
+}
+
 function onInput(event: Event) {
   const inputEvent = event as InputEvent
   const input = inputEvent.target as HTMLInputElement
   const cursor = input.selectionStart ?? input.value.length
 
   const prevDigits = amount.value != null ? String(amount.value) : ''
-  let nextDigits = input.value.replace(/\D/g, '').slice(0, MAX_DIGITS)
+  const rawDigits = input.value.replace(/\D/g, '')
   let digitsBefore = input.value.slice(0, cursor).replace(/\D/g, '').length
 
-  if (nextDigits === prevDigits && nextDigits.length > 0) {
-    if (inputEvent.inputType === 'deleteContentBackward' && digitsBefore > 0) {
-      nextDigits = nextDigits.slice(0, digitsBefore - 1) + nextDigits.slice(digitsBefore)
-      digitsBefore--
-    } else if (
-      inputEvent.inputType === 'deleteContentForward' &&
-      digitsBefore < nextDigits.length
-    ) {
-      nextDigits = nextDigits.slice(0, digitsBefore) + nextDigits.slice(digitsBefore + 1)
-    }
+  if (rawDigits.length > MAX_DIGITS && prevDigits.length >= MAX_DIGITS) {
+    const insertedLength = input.value.length - formattedValue.value.length
+    const prevCursor = Math.max(0, cursor - insertedLength)
+    input.value = formattedValue.value
+    return input.setSelectionRange(prevCursor, prevCursor)
+  }
+
+  let nextDigits = rawDigits.slice(0, MAX_DIGITS)
+  const isUnchanged = nextDigits === prevDigits && nextDigits.length > 0
+
+  if (isUnchanged && inputEvent.inputType === 'deleteContentBackward' && digitsBefore > 0) {
+    nextDigits = nextDigits.slice(0, digitsBefore - 1) + nextDigits.slice(digitsBefore)
+    digitsBefore--
+  }
+
+  if (
+    isUnchanged &&
+    inputEvent.inputType === 'deleteContentForward' &&
+    digitsBefore < nextDigits.length
+  ) {
+    nextDigits = nextDigits.slice(0, digitsBefore) + nextDigits.slice(digitsBefore + 1)
   }
 
   if (/^0\d/.test(nextDigits)) {
@@ -54,14 +72,7 @@ function onInput(event: Event) {
 
   const nextFormatted = nextDigits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
   input.value = nextFormatted
-
-  let pos = 0
-  let count = 0
-  while (pos < nextFormatted.length && count < digitsBefore) {
-    if (/\d/.test(nextFormatted[pos]!)) count++
-    pos++
-  }
-  input.setSelectionRange(pos, pos)
+  setCursorByDigitIndex(input, digitsBefore)
 }
 </script>
 
