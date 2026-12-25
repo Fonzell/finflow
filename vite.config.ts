@@ -5,8 +5,8 @@ import VueRouter from 'vue-router/vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
-// https://vite.dev/config/
 export default defineConfig({
+  base: '/finflow/',
   plugins: [
     VueRouter({
       dts: 'src/router/route-map.d.ts',
