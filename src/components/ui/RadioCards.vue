@@ -66,11 +66,11 @@ const model = defineModel<Type>({ required: true })
 
 .hint {
   margin-left: auto;
+  margin-top: 3px;
   color: var(--color-text-secondary);
   font-size: var(--text-xs);
   font-weight: 500;
   white-space: nowrap;
-  align-self: end;
 }
 
 @media (max-width: 550px) {

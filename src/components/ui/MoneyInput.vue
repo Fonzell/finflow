@@ -84,7 +84,6 @@ function onInput(event: Event) {
       type="text"
       inputmode="numeric"
       autocomplete="off"
-      :class="{ 'with-currency': Boolean(currencySymbol) }"
       :model-value="formattedValue"
       :invalid
       @input="onInput"
@@ -101,10 +100,6 @@ function onInput(event: Event) {
 .money-input {
   position: relative;
   width: 100%;
-}
-
-.with-currency {
-  padding-right: 34px;
 }
 
 .mirror {

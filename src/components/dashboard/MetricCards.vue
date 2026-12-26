@@ -82,7 +82,8 @@ const metrics = computed<Metric[]>(() => {
   grid-row: span 3;
   grid-template-rows: subgrid;
   align-items: start;
-  gap: 12px;
+  column-gap: 12px;
+  row-gap: 0;
   padding: 16px;
   border: 1px solid var(--color-border);
   border-radius: 16px;
@@ -95,17 +96,20 @@ const metrics = computed<Metric[]>(() => {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 2px;
 }
 
 .title {
   display: flex;
   gap: 8px;
+  line-height: 1.2;
+  min-height: 2lh;
   color: var(--color-text-secondary);
 }
 
 .icon {
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: 1px;
 }
 
 .label {
@@ -132,6 +136,7 @@ const metrics = computed<Metric[]>(() => {
   font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.2;
+  margin-bottom: 8px;
 }
 
 .hint {

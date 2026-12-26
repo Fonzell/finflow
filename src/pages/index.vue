@@ -112,9 +112,5 @@ watch(selectedPlan, (plan) => (simulatedPlan.value = plan ? { ...plan } : undefi
   .details {
     grid-template-columns: 1fr;
   }
-
-  .details > :nth-child(1) {
-    padding-bottom: 40px;
-  }
 }
 </style>

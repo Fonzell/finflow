@@ -53,7 +53,7 @@ const reset = () => (simulatedPlan.value = { ...plan })
             {{ signed(contributionDelta, formatMoney(contributionDelta, plan.currency, true)) }}
           </span>
           <span class="value">{{
-            formatMoney(simulatedPlan.monthlyContribution, plan.currency)
+            formatMoney(simulatedPlan.monthlyContribution, plan.currency, true)
           }}</span>
         </div>
       </div>
@@ -134,13 +134,16 @@ section {
 
 .control-head {
   display: flex;
+  align-items: start;
   justify-content: space-between;
   gap: 8px;
-  margin-block: 16px 8px;
+  margin-top: 16px;
   font-size: var(--text-s);
 }
 
 .label {
+  line-height: 1.2;
+  min-height: 2lh;
   color: var(--color-text-secondary);
 }
 
