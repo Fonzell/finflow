@@ -27,11 +27,11 @@ const monthlySliderValue = computed({
 })
 
 const isInitialExceedsTarget = computed(
-  () => (plan.value.initialAmount ?? 0) > (plan.value.targetAmount ?? 0),
+  () => (plan.value.initialAmount ?? 0) >= (plan.value.targetAmount ?? 0),
 )
 
 const initialErrorMessage = computed(() =>
-  isInitialExceedsTarget.value ? 'Стартовый капитал превышает цель' : '',
+  isInitialExceedsTarget.value ? 'Сумма должна быть меньше целевой' : '',
 )
 
 const isMonthlyInvalid = computed(() => showErrors.value && !plan.value.monthlyContribution)
